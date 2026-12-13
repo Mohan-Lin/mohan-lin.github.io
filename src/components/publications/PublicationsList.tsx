@@ -33,7 +33,7 @@ export default function PublicationsList({ config, publications, embedded = fals
 
                     return (
                         <section key={section.id} aria-labelledby={section.id}>
-                            <h2 id={section.id} className="text-2xl font-serif text-primary border-b border-neutral-200 pb-3 mb-5 scroll-mt-28">
+                            <h2 id={section.id} className="text-2xl font-serif font-bold text-primary nature-section-heading mb-6 scroll-mt-28">
                                 {section.title}
                             </h2>
                             <ol className="list-none space-y-6" role="list">
@@ -44,9 +44,9 @@ export default function PublicationsList({ config, publications, embedded = fals
 
                                     return (
                                         <li key={pub.id} id={pub.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2 scroll-mt-28">
-                                            <span className="font-semibold text-primary leading-8 tabular-nums">[{number}]</span>
+                                            <span className="font-mono text-sm font-semibold text-primary leading-8 tabular-nums">[{number}]</span>
                                             <div className="min-w-0">
-                                                <p className="publication-citation text-base leading-8 text-neutral-700">
+                                                <p className="publication-citation font-academic text-[15.5px] leading-8 text-[#22344a] dark:text-slate-200">
                                                     {pub.authors.map((author, idx) => (
                                                         <span key={`${pub.id}-${idx}`} className="hyphens-none">
                                                             {idx > 0 && (idx === pub.authors.length - 1 && author.name !== 'et al.'
@@ -60,7 +60,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                     ))}
                                                     {', "'}
                                                     {paperUrl ? (
-                                                        <a href={paperUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent underline-offset-4 hover:underline transition-colors">
+                                                        <a href={paperUrl} target="_blank" rel="noopener noreferrer" className="nature-link font-medium transition-colors">
                                                             <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                                                         </a>
                                                     ) : <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />}

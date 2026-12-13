@@ -14,6 +14,7 @@ import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { ResearchPowerPdfWatermark } from '@/components/ui/PowerGridWatermarks';
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -120,7 +121,7 @@ export default function Profile({ author, social, features, researchInterests }:
             className="sticky top-8"
         >
             {/* Profile Image */}
-            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
+            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-[0_12px_28px_-8px_rgba(30,58,95,0.22)] ring-1 ring-[#1e3a5f]/10 dark:ring-sky-400/15 hover:shadow-xl transition-all duration-200 hover:scale-105">
                 <Image
                     src={author.avatar}
                     alt={author.name}
@@ -133,10 +134,10 @@ export default function Profile({ author, social, features, researchInterests }:
 
             {/* Name and Title */}
             <div className="text-center mb-6">
-                <h1 className="text-3xl font-serif font-bold text-primary mb-2">
+                <h1 className="text-3xl font-serif font-bold tracking-[-0.02em] text-[#0f233c] dark:text-primary mb-2">
                     {author.name}
                 </h1>
-                <p className="text-lg text-accent font-medium mb-1">
+                <p className="text-base text-accent font-semibold mb-1">
                     {author.title}
                 </p>
                 <p className="text-neutral-600 mb-2">
@@ -313,12 +314,19 @@ export default function Profile({ author, social, features, researchInterests }:
 
             {/* Research Interests */}
             {researchInterests && researchInterests.length > 0 && (
-                <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
-                    <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
-                    <div className="space-y-2 text-sm text-neutral-700 dark:text-neutral-500">
-                        {researchInterests.map((interest, index) => (
-                            <div key={index}>{interest}</div>
-                        ))}
+                <div className="relative overflow-hidden rounded-xl p-4 mb-6 bg-gradient-to-br from-[#f1f7fd] to-[#e7f1fb] dark:from-[#11223a] dark:to-[#0d1a2d] border border-[#1e3a5f]/15 dark:border-sky-400/20 shadow-sm hover:shadow-md transition-all duration-200">
+                    <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#1e3a5f] via-[#0891b2] to-[#06b6d4]"
+                    />
+                    <ResearchPowerPdfWatermark />
+                    <div className="relative z-10">
+                        <h3 className="font-sans font-bold text-primary mb-2.5">{messages.profile.researchInterests}</h3>
+                        <div className="space-y-1.5 text-[13px] font-medium text-[#1e3550] dark:text-slate-200">
+                            {researchInterests.map((interest, index) => (
+                                <div key={index}>{interest}</div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             )}

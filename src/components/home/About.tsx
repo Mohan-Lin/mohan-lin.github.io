@@ -19,8 +19,8 @@ export default function About({ content, title }: AboutProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
         >
-            <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
-            <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
+            <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
+            <div className="font-academic text-[16px] leading-[1.8] text-[#22344a] dark:text-slate-200">
                 <ReactMarkdown
                     components={{
                         h1: ({ children }) => <h1 className="text-3xl font-serif font-bold text-primary mt-8 mb-4">{children}</h1>,
@@ -35,7 +35,7 @@ export default function About({ content, title }: AboutProps) {
                                 {...props}
                                 target={props.href?.startsWith("/") ? undefined : "_blank"}
                                 rel="noopener noreferrer"
-                                className="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
+                                className="nature-link font-medium transition-colors duration-200"
                             />
                         ),
                         blockquote: ({ children }) => (
@@ -43,7 +43,7 @@ export default function About({ content, title }: AboutProps) {
                                 {children}
                             </blockquote>
                         ),
-                        strong: ({ children }) => <strong className="font-semibold text-primary">{children}</strong>,
+                        strong: ({ children }) => <strong className="font-bold text-[#10253e] dark:text-white">{children}</strong>,
                         em: ({ children }) => <em className="italic text-neutral-600 dark:text-neutral-500">{children}</em>,
                     }}
                 >

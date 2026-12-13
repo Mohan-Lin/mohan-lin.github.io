@@ -7,29 +7,29 @@
 /* Default to light theme colors - no system preference detection */
 :root,
 .light {
-  /* Light theme colors */
-  --background: #fefffe;
-  --foreground: #0f172a;
+  /* Light theme colors - Scheme B: Oxford Navy & Electric Cyan */
+  --background: #f8fafc;
+  --foreground: #0f1f33;
   
-  /* Brand colors - Deep Navy & Gold */
-  --primary: #1e293b;
-  --primary-light: #334155;
-  --primary-dark: #0f172a;
-  --accent: #94682e;
-  --accent-light: #e4b976;
-  --accent-dark: #795323;
+  /* Brand colors - Oxford Navy & Electric Cyan */
+  --primary: #1e3a5f;
+  --primary-light: #2b4f7e;
+  --primary-dark: #0f233c;
+  --accent: #0c6390;
+  --accent-light: #06b6d4;
+  --accent-dark: #1e3a5f;
   
   /* Neutral colors */
   --neutral-50: #f8fafc;
-  --neutral-100: #f1f5f9;
-  --neutral-200: #e2e8f0;
-  --neutral-300: #cbd5e1;
-  --neutral-400: #94a3b8;
-  --neutral-500: #64748b;
-  --neutral-600: #475569;
-  --neutral-700: #334155;
-  --neutral-800: #1e293b;
-  --neutral-900: #0f172a;
+  --neutral-100: #eff5fb;
+  --neutral-200: #dce7f3;
+  --neutral-300: #c3d3e5;
+  --neutral-400: #8fa3bc;
+  --neutral-500: #5c728d;
+  --neutral-600: #455b77;
+  --neutral-700: #2f435e;
+  --neutral-800: #1e3a5f;
+  --neutral-900: #0f1f33;
   
   /* Semantic colors */
   --success: #10b981;
@@ -78,9 +78,10 @@
   --color-glass-shadow: var(--glass-shadow);
   
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-academic: var(--font-source-serif), 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'SF Mono', Consolas, monospace;
   
   /* Font sizes */
   --font-size-xs: 0.75rem;
@@ -137,33 +138,33 @@ html[data-locale^="zh"] {
 
 /* Dark mode styles */
 .dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
+  --background: #0b1526;
+  --foreground: #f1f5f9;
   
-  /* Adjust colors for dark mode */
-  --primary: #f8fafc;
-  --primary-light: #e2e8f0;
-  --primary-dark: #cbd5e1;
-  --accent: #e4b976;
-  --accent-light: #f0c674;
-  --accent-dark: #d4a562;
+  /* Adjust colors for dark mode - Oxford Navy & Electric Cyan */
+  --primary: #e5effa;
+  --primary-light: #cbd5e1;
+  --primary-dark: #94a3b8;
+  --accent: #38bdf8;
+  --accent-light: #22d3ee;
+  --accent-dark: #0891b2;
   
   /* Dark mode glass effect */
-  --glass-bg: rgba(15, 23, 42, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(11, 21, 38, 0.85);
+  --glass-border: rgba(56, 189, 248, 0.14);
   --glass-shadow: rgba(0, 0, 0, 0.5);
   
-  /* Neutral colors for dark mode - properly inverted */
-  --neutral-50: #0f172a;
-  --neutral-100: #1e293b;
-  --neutral-200: #334155;
-  --neutral-300: #475569;
-  --neutral-400: #64748b;
-  --neutral-500: #94a3b8;
-  --neutral-600: #cbd5e1;
-  --neutral-700: #e2e8f0;
-  --neutral-800: #1e293b;
-  --neutral-900: #0f172a;
+  /* Neutral colors for dark mode - properly inverted with card elevation */
+  --neutral-50: #0b1526;
+  --neutral-100: #112036;
+  --neutral-200: #1e3352;
+  --neutral-300: #334d70;
+  --neutral-400: #647f9f;
+  --neutral-500: #94adc9;
+  --neutral-600: #cbd8e8;
+  --neutral-700: #e2eaf4;
+  --neutral-800: #1b2e4b;
+  --neutral-900: #112036;
 }
 
 
@@ -178,6 +179,59 @@ body {
 }
 
 /* Typography utilities */
+.font-academic {
+  font-family: var(--font-source-serif), 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+.nature-section-heading {
+  position: relative;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.14);
+  letter-spacing: -0.015em;
+}
+
+.dark .nature-section-heading {
+  border-bottom-color: rgba(56, 189, 248, 0.18);
+}
+
+.nature-section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 2.375rem;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #06b6d4 0%, #1e3a5f 100%);
+}
+
+.dark .nature-section-heading::after {
+  background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%);
+}
+
+.nature-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(6, 182, 212, 0.75);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3.5px;
+  border-radius: 2px;
+}
+
+.dark .nature-link {
+  color: var(--accent);
+  text-decoration-color: rgba(34, 211, 238, 0.7);
+}
+
+.nature-link:hover {
+  background-color: rgba(6, 182, 212, 0.09);
+}
+
+.nature-link strong {
+  font-weight: 700;
+  color: inherit;
+}
+
 .text-balance {
   text-wrap: balance;
 }

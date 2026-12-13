@@ -14,7 +14,7 @@ const markdownComponents = {
             {...props}
             target={props.href?.startsWith("/") ? undefined : "_blank"}
             rel="noopener noreferrer"
-            className="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
+            className="nature-link font-medium transition-colors duration-200"
         />
     ),
     blockquote: ({ children }: React.ComponentProps<'blockquote'>) => (
@@ -22,7 +22,7 @@ const markdownComponents = {
             {children}
         </blockquote>
     ),
-    strong: ({ children }: React.ComponentProps<'strong'>) => <strong className="font-semibold text-primary">{children}</strong>,
+    strong: ({ children }: React.ComponentProps<'strong'>) => <strong className="font-bold text-[#10253e] dark:text-white">{children}</strong>,
     em: ({ children }: React.ComponentProps<'em'>) => <em className="italic">{children}</em>,
     code: ({ children }: React.ComponentProps<'code'>) => (
         <code className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-[0.95em]">{children}</code>

@@ -12,8 +12,24 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          'Inter',
+          'var(--font-jakarta)',
+          'Plus Jakarta Sans',
           ...defaultTheme.fontFamily.sans,
+        ],
+        serif: [
+          'var(--font-playfair)',
+          'Playfair Display',
+          ...defaultTheme.fontFamily.serif,
+        ],
+        academic: [
+          'var(--font-source-serif)',
+          'Source Serif 4',
+          ...defaultTheme.fontFamily.serif,
+        ],
+        mono: [
+          'var(--font-jetbrains-mono)',
+          'JetBrains Mono',
+          ...defaultTheme.fontFamily.mono,
         ],
       },
       colors: {

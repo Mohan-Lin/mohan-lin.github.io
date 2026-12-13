@@ -25,17 +25,20 @@ export default function News({ items, title }: NewsProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
         >
-            <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
-            <div className="space-y-3">
+            <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
+            <div className="space-y-3.5">
                 {sortedItems.map((item, index) => (
-                    <div key={index} className="flex items-start space-x-3">
-                        <span className="text-xs text-neutral-500 mt-1 w-20 flex-shrink-0 whitespace-nowrap">{item.date}</span>
-                        <div className="min-w-0 text-sm text-neutral-700">
+                    <div key={index} className="flex items-start space-x-4">
+                        <span className="font-mono text-xs font-medium tabular-nums text-[#3d5a7c] dark:text-sky-300/80 mt-1.5 w-22 flex-shrink-0 whitespace-nowrap">{item.date}</span>
+                        <div className="min-w-0 font-academic text-[15px] leading-[1.72] text-[#22344a] dark:text-slate-200">
                             <ReactMarkdown components={{
                                 a: ({ href, children }) => (
-                                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:underline">
+                                    <a href={href} target="_blank" rel="noopener noreferrer" className="nature-link font-medium transition-colors duration-200">
                                         {children}
                                     </a>
+                                ),
+                                strong: ({ children }) => (
+                                    <strong className="font-bold text-[#10253e] dark:text-white">{children}</strong>
                                 ),
                             }}>
                                 {item.content}

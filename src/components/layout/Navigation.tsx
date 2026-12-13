@@ -9,6 +9,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import LanguageToggle from '@/components/ui/LanguageToggle';
+import { HeaderPowerContourWatermark } from '@/components/ui/PowerGridWatermarks';
 import type { SiteConfig } from '@/lib/config';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import { useMessages } from '@/lib/i18n/useMessages';
@@ -166,13 +167,14 @@ export default function Navigation({
             animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
             className={cn(
-              'transition-all duration-300 ease-out',
+              'relative overflow-hidden transition-all duration-300 ease-out',
               scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
-                : 'bg-transparent'
+                ? 'bg-background/88 backdrop-blur-xl border-b border-[#1e3a5f]/12 dark:border-sky-400/18 shadow-md'
+                : 'bg-gradient-to-b from-[#ecf4fc]/95 via-[#f5f9fd]/88 to-[#f8fafc]/80 dark:from-[#0e1d34]/95 dark:via-[#0b1526]/88 dark:to-[#0b1526]/80 backdrop-blur-md border-b border-[#1e3a5f]/10 dark:border-sky-400/15'
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <HeaderPowerContourWatermark />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex justify-between items-center h-16 lg:h-20">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
@@ -181,7 +183,7 @@ export default function Navigation({
                 >
                   <Link
                     href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
+                    className="text-xl lg:text-2xl font-serif font-bold tracking-[-0.02em] text-[#0f233c] dark:text-primary hover:text-accent transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
                   </Link>
@@ -199,8 +201,8 @@ export default function Navigation({
                           className={cn(
                             'absolute rounded-lg pointer-events-none',
                             hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
+                              ? 'bg-[#1e3a5f]/[0.05] dark:bg-sky-400/[0.08]'
+                              : 'bg-[#1e3a5f]/[0.07] dark:bg-sky-400/10 ring-1 ring-[#06b6d4]/35 dark:ring-cyan-400/35'
                           )}
                           initial={false}
                           animate={{
@@ -214,7 +216,11 @@ export default function Navigation({
                             stiffness: 400,
                             damping: 28,
                           }}
-                        />
+                        >
+                          {(!hoveredHref || hoveredHref === activeHref) && (
+                            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-[#06b6d4] dark:bg-cyan-400" />
+                          )}
+                        </motion.div>
                       )}
                       {effectiveItems.map((item) => {
                         const isActive = isDesktopItemActive(item);
