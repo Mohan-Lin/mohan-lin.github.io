@@ -11,7 +11,7 @@ interface PublicationsListProps {
 }
 
 const sections: { title: string; id: string; types: PublicationType[]; prefix: string }[] = [
-    { title: 'In submission', id: 'in-submission', types: ['manuscript', 'preprint'], prefix: 'J' },
+    { title: 'In submission', id: 'in-submission', types: ['manuscript', 'preprint'], prefix: 'S' },
     { title: 'Journal Paper', id: 'journal-paper', types: ['journal'], prefix: 'J' },
     { title: 'Conference Paper', id: 'conference-paper', types: ['conference', 'workshop'], prefix: 'C' },
     { title: 'Patent', id: 'patent', types: ['patent'], prefix: 'P' },
@@ -38,7 +38,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                             </h2>
                             <ol className="list-none space-y-6" role="list">
                                 {entries.map((pub, index) => {
-                                    const paperUrl = pub.doi ? `https://doi.org/${pub.doi}` : pub.url;
+                                    const paperUrl = pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
                                     const venue = pub.journal || pub.conference;
                                     const number = `${section.prefix}${index + 1}`;
 
