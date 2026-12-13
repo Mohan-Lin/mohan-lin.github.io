@@ -1,10 +1,5 @@
 import type { Metadata } from 'next';
-import {
-  Playfair_Display,
-  Source_Serif_4,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
@@ -14,32 +9,36 @@ import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  style: ['normal', 'italic'],
+const playfair = localFont({
+  src: [
+    { path: './fonts/playfair-display-latin.woff2', weight: '600 700', style: 'normal' },
+    { path: './fonts/playfair-display-italic-latin.woff2', weight: '600 700', style: 'italic' },
+  ],
   variable: '--font-playfair',
   display: 'swap',
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const sourceSerif = localFont({
+  src: [
+    { path: './fonts/source-serif-4-latin.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/source-serif-4-italic-latin.woff2', weight: '400 700', style: 'italic' },
+  ],
   variable: '--font-source-serif',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '400 600',
+  style: 'normal',
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
