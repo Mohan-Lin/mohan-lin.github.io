@@ -15,9 +15,9 @@ export default function About({ content, title }: AboutProps) {
 
     return (
         <motion.section
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.02, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.46, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         >
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="font-academic text-[16px] leading-[1.8] text-[#22344a] dark:text-slate-200">

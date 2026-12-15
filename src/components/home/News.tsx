@@ -21,9 +21,9 @@ export default function News({ items, title }: NewsProps) {
 
     return (
         <motion.section
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.30, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.48, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
         >
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="space-y-3.5">

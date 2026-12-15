@@ -236,8 +236,8 @@ export default function Navigation({
     }
 
     const dx = nextLeft - leftEdge.get();
-    const leadSpring = { type: 'spring' as const, stiffness: 490, damping: 32, mass: 0.52 };
-    const trailSpring = { type: 'spring' as const, stiffness: 265, damping: 25, mass: 0.82 };
+    const leadSpring = { type: 'spring' as const, stiffness: 360, damping: 28, mass: 0.62 };
+    const trailSpring = { type: 'spring' as const, stiffness: 205, damping: 23, mass: 0.92 };
 
     const ctrlL =
       dx > 1
@@ -418,6 +418,7 @@ export default function Navigation({
                             href={href}
                             data-nav-href={href}
                             prefetch={true}
+                            scroll={enableOnePageMode ? true : false}
                             onClick={() => {
                               if (enableOnePageMode) {
                                 setActiveHash(`#${item.target}`);
@@ -511,6 +512,7 @@ export default function Navigation({
                             as={Link}
                             href={href}
                             prefetch={true}
+                            scroll={enableOnePageMode ? true : false}
                             onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
                             className={cn(
                               'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',

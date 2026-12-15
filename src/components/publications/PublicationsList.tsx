@@ -29,9 +29,14 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     return (
         <div className="publications-page" lang="en">
-            <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}>
+            <motion.h1
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.44, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}
+            >
                 {config.title}
-            </h1>
+            </motion.h1>
 
             <div className="space-y-12">
                 {visibleSections.map((section, visibleIdx) => {
@@ -42,9 +47,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                         <motion.section
                             key={section.id}
                             aria-labelledby={section.id}
-                            initial={{ opacity: 0, y: 8 }}
+                            initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.28, delay: visibleIdx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.46, delay: 0.08 + visibleIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                         >
                             <h2 id={section.id} className="text-2xl font-serif font-bold text-primary nature-section-heading mb-6 scroll-mt-28">
                                 {section.title}

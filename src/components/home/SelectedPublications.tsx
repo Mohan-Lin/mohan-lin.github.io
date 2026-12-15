@@ -18,9 +18,9 @@ export default function SelectedPublications({ publications, title, enableOnePag
 
     return (
         <motion.section
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.46, delay: 0.10, ease: [0.16, 1, 0.3, 1] }}
         >
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
@@ -36,10 +36,10 @@ export default function SelectedPublications({ publications, title, enableOnePag
                 {publications.map((pub, index) => (
                     <motion.div
                         key={pub.id}
-                        initial={{ opacity: 0, y: 8 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         whileHover={{ y: -2 }}
-                        transition={{ duration: 0.28, delay: index * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.44, delay: 0.12 + index * 0.055, ease: [0.16, 1, 0.3, 1] }}
                         className="bg-neutral-50 dark:bg-neutral-800 p-4 rounded-lg shadow-sm border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] hover:shadow-lg transition-shadow duration-200"
                     >
                         <h3 className="font-semibold text-primary mb-2 leading-tight">
