@@ -621,6 +621,130 @@ pre { overflow-wrap: anywhere; }
   }
 }
 
+/* Apple WWDC Liquid Glass Portrait Plinth & Beveled Edge Meniscus */
+.apple-liquid-glass-portrait-frame {
+  box-shadow:
+    0 0 0 0.75px rgba(15, 35, 65, 0.13),
+    inset 0 2px 1.25px rgba(255, 255, 255, 1),
+    inset 1.75px 0 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2.5px 4.5px rgba(15, 35, 65, 0.11),
+    inset -1.5px 0 3.5px rgba(15, 35, 65, 0.06),
+    0 16px 34px -12px rgba(15, 35, 65, 0.22),
+    0 4px 12px -3px rgba(15, 35, 65, 0.10);
+  transition: box-shadow 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-liquid-glass-portrait-frame.is-hovered {
+  box-shadow:
+    0 0 0 0.75px rgba(15, 35, 65, 0.16),
+    inset 0 2.25px 1.5px rgba(255, 255, 255, 1),
+    inset 2px 0 1.25px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 5.5px rgba(15, 35, 65, 0.13),
+    inset -2px 0 4px rgba(15, 35, 65, 0.075),
+    0 24px 48px -14px rgba(15, 35, 65, 0.28),
+    0 8px 20px -4px rgba(6, 182, 212, 0.14);
+}
+
+.dark .apple-liquid-glass-portrait-frame {
+  box-shadow:
+    0 0 0 0.75px rgba(255, 255, 255, 0.22),
+    inset 0 1.75px 1.25px rgba(255, 255, 255, 0.54),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 -2.5px 5px rgba(0, 0, 0, 0.52),
+    0 18px 38px -12px rgba(0, 0, 0, 0.62),
+    0 4px 14px -3px rgba(0, 0, 0, 0.42);
+}
+
+.dark .apple-liquid-glass-portrait-frame.is-hovered {
+  box-shadow:
+    0 0 0 0.75px rgba(255, 255, 255, 0.30),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.72),
+    inset 1.75px 0 1.25px rgba(255, 255, 255, 0.40),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.60),
+    0 26px 52px -12px rgba(0, 0, 0, 0.74),
+    0 8px 22px -4px rgba(56, 189, 248, 0.18);
+}
+
+.apple-liquid-glass-portrait-plinth {
+  -webkit-backdrop-filter: blur(18px) saturate(195%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(195%) brightness(1.06);
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(248, 250, 252, 0.36) 46%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+}
+
+.dark .apple-liquid-glass-portrait-plinth {
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(20px) saturate(190%) brightness(1.08);
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(16, 30, 52, 0.42) 48%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.apple-liquid-glass-portrait-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.70;
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-liquid-glass-portrait-frame.is-hovered .apple-liquid-glass-portrait-rim {
+  opacity: 1;
+}
+
+.dark .apple-liquid-glass-portrait-rim {
+  opacity: 0.55;
+}
+
+.dark .apple-liquid-glass-portrait-frame.is-hovered .apple-liquid-glass-portrait-rim {
+  opacity: 0.96;
+}
+
+.apple-liquid-glass-portrait-bevel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 7px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(3px) saturate(165%) brightness(1.05);
+  backdrop-filter: blur(3px) saturate(165%) brightness(1.05);
+}
+
+@supports (backdrop-filter: url(#apple-portrait-edge-lens)) {
+  .apple-liquid-glass-portrait-bevel {
+    -webkit-backdrop-filter: url(#apple-portrait-edge-lens) saturate(165%) brightness(1.05);
+    backdrop-filter: url(#apple-portrait-edge-lens) saturate(165%) brightness(1.05);
+  }
+}
+
+.apple-liquid-glass-portrait-sheen {
+  opacity: 0;
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-liquid-glass-portrait-frame.is-hovered .apple-liquid-glass-portrait-sheen {
+  opacity: 0.56;
+}
+
+.dark .apple-liquid-glass-portrait-frame.is-hovered .apple-liquid-glass-portrait-sheen {
+  opacity: 0.34;
+}
+
 /* Apple Liquid Glass Page Parallax Sheet — Studio Light, Cast Shadow & Meniscus Refraction */
 .apple-page-glass-sheet {
   overflow: hidden;
@@ -812,7 +936,7 @@ pre { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .apple-liquid-glass-pill, .apple-liquid-glass-card, .apple-liquid-glass-item-droplet { transform: none !important; }
+  .apple-liquid-glass-pill, .apple-liquid-glass-card, .apple-liquid-glass-item-droplet, .apple-liquid-glass-portrait-frame { transform: none !important; }
   .apple-page-glass-sheet, .apple-page-liquid-meniscus, .apple-page-glass-caustic { display: none !important; }
 }
 @media print {

@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     EnvelopeIcon,
     AcademicCapIcon,
@@ -15,6 +14,7 @@ import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
 import ResearchInterestsGlassCard from '@/components/home/ResearchInterestsGlassCard';
+import ProfilePhotoGlassFrame from '@/components/home/ProfilePhotoGlassFrame';
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -44,7 +44,6 @@ interface ProfileProps {
 
 export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
     const messages = useMessages();
-    const prefersReducedMotion = Boolean(useReducedMotion());
 
     const [hasLiked, setHasLiked] = useState(false);
     const [showThanks, setShowThanks] = useState(false);
@@ -117,28 +116,7 @@ export default function Profile({ author, social, features, researchInterests }:
     return (
         <div className="sticky top-8">
             {/* Profile Image */}
-            <motion.div
-                whileHover={prefersReducedMotion ? undefined : { y: -2.5, scale: 1.012 }}
-                transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.85 }}
-                className="group relative w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden ring-1 ring-[#1e3a5f]/12 dark:ring-sky-300/18 shadow-[0_12px_28px_-8px_rgba(30,58,95,0.20),0_2px_6px_-1px_rgba(15,35,65,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(30,58,95,0.26),0_6px_16px_-4px_rgba(6,182,212,0.16)] dark:hover:shadow-[0_22px_44px_-12px_rgba(0,0,0,0.62),0_6px_18px_-4px_rgba(56,189,248,0.20)] transition-shadow duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            >
-                <Image
-                    src={author.avatar}
-                    alt={author.name}
-                    width={256}
-                    height={256}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.032] will-change-transform"
-                    priority
-                />
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/45 dark:ring-white/15"
-                />
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.20)_0%,rgba(255,255,255,0)_44%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                />
-            </motion.div>
+            <ProfilePhotoGlassFrame src={author.avatar} alt={author.name} />
 
             {/* Name and Title */}
             <div className="text-center mb-6">
