@@ -20,8 +20,6 @@ export const APPLE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const SILK_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const LIQUID_PARALLAX_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
-const ENTER_SPRING = { type: 'spring' as const, stiffness: 265, damping: 32, mass: 0.88 };
-const EXIT_SPRING = { type: 'spring' as const, stiffness: 245, damping: 32, mass: 0.92 };
 const LAMINAR_SPRING = { type: 'spring' as const, stiffness: 255, damping: 31, mass: 0.90 };
 
 interface TransitionCustom {
@@ -76,15 +74,15 @@ const stageVariants: Variants = {
     custom.reduced
       ? { opacity: 1 }
       : {
-          x: (custom.direction || 1) * 220,
+          x: `${(custom.direction || 1) * 34}%`,
         },
   animate: (custom: TransitionCustom) =>
     custom.reduced
       ? { opacity: 1 }
       : {
-          x: 0,
+          x: '0%',
           transition: {
-            x: ENTER_SPRING,
+            x: { duration: 0.68, ease: APPLE_EASE },
           },
           transitionEnd: {
             transform: 'none',
@@ -101,14 +99,14 @@ const stageVariants: Variants = {
           },
         }
       : {
-          opacity: [1, 0.76, 0],
-          x: -(custom.direction || 1) * 116,
-          filter: 'blur(5px)',
+          opacity: [1, 0.84, 0],
+          x: `${-(custom.direction || 1) * 12}%`,
+          filter: 'blur(6px) brightness(0.93)',
           marginTop: -custom.exitScrollY,
           transition: {
-            x: EXIT_SPRING,
-            filter: { duration: 0.50, ease: LIQUID_PARALLAX_EASE },
-            opacity: { duration: 0.58, times: [0, 0.46, 1], ease: LIQUID_PARALLAX_EASE },
+            x: { duration: 0.66, ease: APPLE_EASE },
+            filter: { duration: 0.56, ease: LIQUID_PARALLAX_EASE },
+            opacity: { duration: 0.66, times: [0, 0.52, 1], ease: LIQUID_PARALLAX_EASE },
             marginTop: { duration: 0 },
           },
         },
@@ -116,12 +114,12 @@ const stageVariants: Variants = {
 
 const incomingContentVariants: Variants = {
   initial: (custom: TransitionCustom) => ({
-    opacity: custom.reduced ? 0 : 0.08,
+    opacity: custom.reduced ? 0 : 0.14,
   }),
   animate: (custom: TransitionCustom) => ({
     opacity: 1,
     transition: {
-      duration: custom.reduced ? 0.15 : 0.24,
+      duration: custom.reduced ? 0.15 : 0.32,
       ease: APPLE_EASE,
     },
   }),
@@ -143,10 +141,10 @@ const glassSheetVariants: Variants = {
           transitionEnd: { display: 'none' },
         }
       : {
-          opacity: [0, 1, 0.88, 0],
+          opacity: [0, 1, 0.95, 0],
           transition: {
-            duration: 0.64,
-            times: [0, 0.14, 0.62, 1],
+            duration: 0.68,
+            times: [0, 0.08, 0.66, 1],
             ease: LIQUID_PARALLAX_EASE,
           },
           transitionEnd: { display: 'none' },
@@ -158,21 +156,21 @@ const glassSheetVariants: Variants = {
   },
 };
 
-const glassSheenVariants: Variants = {
+const glassCausticVariants: Variants = {
   initial: (custom: TransitionCustom) => ({
     opacity: 0,
-    x: (custom.direction || 1) >= 0 ? '210%' : '-60%',
+    x: (custom.direction || 1) >= 0 ? '145%' : '-85%',
   }),
   animate: (custom: TransitionCustom) =>
     custom.reduced
       ? { opacity: 0 }
       : {
-          opacity: [0, 0.95, 0],
-          x: (custom.direction || 1) >= 0 ? '-50%' : '200%',
+          opacity: [0, 1, 0.88, 0],
+          x: (custom.direction || 1) >= 0 ? '-75%' : '135%',
           transition: {
-            duration: 0.62,
-            times: [0, 0.36, 1],
-            ease: LIQUID_PARALLAX_EASE,
+            duration: 0.68,
+            times: [0, 0.20, 0.68, 1],
+            ease: APPLE_EASE,
           },
         },
   exit: {
@@ -260,8 +258,42 @@ export default function PageTransition({ children }: { children: React.ReactNode
     reduced: prefersReducedMotion,
   };
 
+  const dir = custom.direction || 1;
+
   return (
     <div className="relative w-full">
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          <filter
+            id="apple-page-meniscus-refraction"
+            x="-10%"
+            y="-10%"
+            width="120%"
+            height="120%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.010 0.024"
+              numOctaves="2"
+              seed="19"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="3.0" result="wave" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="wave"
+              scale="11"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <AnimatePresence mode="popLayout" initial={false} custom={custom}>
         <motion.div
           key={normalizedPathname}
@@ -276,14 +308,19 @@ export default function PageTransition({ children }: { children: React.ReactNode
             aria-hidden="true"
             custom={custom}
             variants={glassSheetVariants}
-            className={`apple-page-glass-sheet pointer-events-none absolute inset-x-2 sm:inset-x-5 lg:inset-x-10 xl:mx-auto xl:max-w-[76rem] top-2 bottom-4 rounded-[28px] z-0 ${
-              (custom.direction || 1) >= 0 ? 'is-from-right' : 'is-from-left'
+            className={`apple-page-glass-sheet pointer-events-none absolute inset-x-2 sm:inset-x-5 lg:inset-x-8 xl:mx-auto xl:max-w-[76rem] top-2 bottom-4 rounded-[28px] z-0 ${
+              dir >= 0 ? 'is-from-right' : 'is-from-left'
             }`}
           >
+            <span
+              className={`apple-page-liquid-meniscus ${
+                dir >= 0 ? 'is-left' : 'is-right'
+              }`}
+            />
             <motion.div
               custom={custom}
-              variants={glassSheenVariants}
-              className="apple-page-glass-sheen"
+              variants={glassCausticVariants}
+              className="apple-page-glass-caustic"
             />
           </motion.div>
           <motion.div
@@ -292,7 +329,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
             className="relative z-10 w-full"
           >
             <FrozenStage
-              direction={custom.direction || 1}
+              direction={dir}
               shouldAnimateEnter={navState.hasNavigated && !prefersReducedMotion}
             >
               {children}

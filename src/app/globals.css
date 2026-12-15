@@ -464,80 +464,82 @@ pre { overflow-wrap: anywhere; }
     0 8px 20px -4px rgba(34, 211, 238, 0.24);
 }
 
-/* Apple Liquid Glass Research Interests Card */
+/* Apple WWDC Liquid Glass Research Interests Platter & Morphing Item Droplet */
 .apple-liquid-glass-card {
-  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.04);
-  backdrop-filter: blur(18px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(238, 247, 255, 0.58) 44%,
-    rgba(224, 242, 254, 0.50) 74%,
-    rgba(255, 255, 255, 0.80) 100%
+    155deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(246, 249, 253, 0.50) 38%,
+    rgba(238, 244, 250, 0.44) 68%,
+    rgba(255, 255, 255, 0.78) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(15, 35, 65, 0.10),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 1.25px 0 1px rgba(255, 255, 255, 0.88),
-    inset 0 -1.5px 2px rgba(6, 182, 212, 0.22),
-    inset -1.25px 0 1.5px rgba(99, 102, 241, 0.14),
-    0 10px 28px -10px rgba(15, 35, 65, 0.14),
-    0 2px 8px -2px rgba(6, 182, 212, 0.08);
-  transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    0 0 0 0.75px rgba(15, 35, 65, 0.11),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.75px 0 1px rgba(255, 255, 255, 0.94),
+    inset 0 -2.5px 4px rgba(15, 35, 65, 0.075),
+    inset -1.5px 0 3px rgba(15, 35, 65, 0.045),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 12px 28px -10px rgba(15, 35, 65, 0.14),
+    0 3px 8px -2px rgba(15, 35, 65, 0.07);
+  transition: box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .apple-liquid-glass-card.is-hovered {
   box-shadow:
-    0 0 0 0.5px rgba(15, 35, 65, 0.14),
-    inset 0 1.75px 1.25px rgba(255, 255, 255, 1),
-    inset 1.5px 0 1.25px rgba(255, 255, 255, 0.94),
-    inset 0 -1.75px 2.25px rgba(6, 182, 212, 0.30),
-    inset -1.5px 0 1.75px rgba(99, 102, 241, 0.18),
-    0 18px 38px -10px rgba(15, 35, 65, 0.20),
-    0 6px 16px -4px rgba(6, 182, 212, 0.18);
+    0 0 0 0.75px rgba(15, 35, 65, 0.14),
+    inset 0 2.25px 1.25px rgba(255, 255, 255, 1),
+    inset 2px 0 1.25px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 5px rgba(15, 35, 65, 0.09),
+    inset -2px 0 3.5px rgba(15, 35, 65, 0.055),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 20px 42px -12px rgba(15, 35, 65, 0.20),
+    0 6px 16px -4px rgba(15, 35, 65, 0.10);
 }
 
 .dark .apple-liquid-glass-card {
-  -webkit-backdrop-filter: blur(20px) saturate(195%) brightness(1.06);
-  backdrop-filter: blur(20px) saturate(195%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(20px) saturate(185%) brightness(1.06);
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(17, 34, 58, 0.64) 44%,
-    rgba(56, 189, 248, 0.11) 74%,
-    rgba(255, 255, 255, 0.10) 100%
+    155deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(16, 30, 52, 0.58) 42%,
+    rgba(12, 24, 44, 0.52) 72%,
+    rgba(255, 255, 255, 0.11) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.18),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
-    inset 1.25px 0 1px rgba(255, 255, 255, 0.24),
-    inset 0 -1.5px 2px rgba(34, 211, 238, 0.28),
-    inset -1.25px 0 1.5px rgba(129, 140, 248, 0.22),
-    0 14px 32px -10px rgba(0, 0, 0, 0.56),
-    0 4px 12px -2px rgba(34, 211, 238, 0.14);
+    0 0 0 0.75px rgba(255, 255, 255, 0.20),
+    inset 0 1.75px 1px rgba(255, 255, 255, 0.52),
+    inset 1.25px 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 -2.5px 4px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 34px -10px rgba(0, 0, 0, 0.58),
+    0 4px 12px -2px rgba(0, 0, 0, 0.36);
 }
 
 .dark .apple-liquid-glass-card.is-hovered {
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.26),
-    inset 0 1.75px 1.25px rgba(255, 255, 255, 0.62),
-    inset 1.5px 0 1.25px rgba(255, 255, 255, 0.34),
-    inset 0 -1.75px 2.25px rgba(34, 211, 238, 0.38),
-    inset -1.5px 0 1.75px rgba(129, 140, 248, 0.28),
-    0 20px 42px -10px rgba(0, 0, 0, 0.68),
-    0 6px 18px -4px rgba(34, 211, 238, 0.24);
+    0 0 0 0.75px rgba(255, 255, 255, 0.28),
+    inset 0 2px 1.25px rgba(255, 255, 255, 0.68),
+    inset 1.5px 0 1.25px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 22px 46px -10px rgba(0, 0, 0, 0.70),
+    0 8px 20px -4px rgba(0, 0, 0, 0.45);
 }
 
 .apple-liquid-glass-card-rim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.35px;
+  padding: 1.5px;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.56;
+  opacity: 0.62;
   transition: opacity 240ms ease;
 }
 
@@ -546,152 +548,276 @@ pre { overflow-wrap: anywhere; }
 }
 
 .dark .apple-liquid-glass-card-rim {
-  opacity: 0.42;
+  opacity: 0.48;
 }
 
 .dark .apple-liquid-glass-card.is-hovered .apple-liquid-glass-card-rim {
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
-.apple-liquid-glass-card-glare {
-  opacity: 0.30;
-  transition: opacity 240ms ease;
+.apple-liquid-glass-card-sheen {
+  opacity: 0.28;
+  transition: opacity 280ms ease;
 }
 
-.apple-liquid-glass-card.is-hovered .apple-liquid-glass-card-glare {
-  opacity: 0.95;
+.apple-liquid-glass-card.is-hovered .apple-liquid-glass-card-sheen {
+  opacity: 1;
 }
 
-.dark .apple-liquid-glass-card-glare {
-  mix-blend-mode: screen;
-  opacity: 0.10;
+.dark .apple-liquid-glass-card-sheen {
+  opacity: 0.14;
 }
 
-.dark .apple-liquid-glass-card.is-hovered .apple-liquid-glass-card-glare {
-  opacity: 0.30;
+.dark .apple-liquid-glass-card.is-hovered .apple-liquid-glass-card-sheen {
+  opacity: 0.36;
 }
 
-/* Apple Liquid Glass Centered Translucent Lens Page Sheet */
+/* Morphing Liquid Glass Droplet Lens over Research Interest Items */
+.apple-liquid-glass-item-droplet {
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(8px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(8px) saturate(180%) brightness(1.04);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.34) 44%,
+    rgba(245, 250, 255, 0.42) 72%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  box-shadow:
+    0 0 0 0.75px rgba(15, 35, 65, 0.12),
+    inset 0 1.75px 0.85px rgba(255, 255, 255, 1),
+    inset 1.25px 0 0.85px rgba(255, 255, 255, 0.92),
+    inset 0 -1.75px 2.5px rgba(15, 35, 65, 0.08),
+    inset 0 -1px 1.25px rgba(251, 191, 36, 0.12),
+    inset -1.25px 0 1.5px rgba(56, 189, 248, 0.18),
+    0 8px 18px -5px rgba(15, 35, 65, 0.18),
+    0 2px 6px -1px rgba(15, 35, 65, 0.09);
+  will-change: transform, top, height;
+}
+
+.dark .apple-liquid-glass-item-droplet {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(148, 197, 255, 0.09) 74%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  box-shadow:
+    0 0 0 0.75px rgba(255, 255, 255, 0.26),
+    inset 0 1.5px 0.85px rgba(255, 255, 255, 0.68),
+    inset 1px 0 0.85px rgba(255, 255, 255, 0.38),
+    inset 0 -1.75px 2.5px rgba(0, 0, 0, 0.46),
+    inset -1px 0 1.5px rgba(56, 189, 248, 0.24),
+    0 10px 22px -5px rgba(0, 0, 0, 0.62),
+    0 3px 8px -2px rgba(0, 0, 0, 0.40);
+}
+
+@supports (backdrop-filter: url(#apple-card-liquid-lens)) {
+  .apple-liquid-glass-item-lens {
+    -webkit-backdrop-filter: url(#apple-card-liquid-lens) saturate(175%) brightness(1.04);
+    backdrop-filter: url(#apple-card-liquid-lens) saturate(175%) brightness(1.04);
+  }
+}
+
+/* Apple Liquid Glass Page Parallax Sheet — Studio Light, Cast Shadow & Meniscus Refraction */
 .apple-page-glass-sheet {
   overflow: hidden;
-  -webkit-backdrop-filter: blur(18px) saturate(195%) brightness(1.03);
-  backdrop-filter: blur(18px) saturate(195%) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.03);
 }
 
 .apple-page-glass-sheet.is-from-right {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(242, 248, 255, 0.56) 26%,
-    rgba(248, 250, 252, 0.68) 100%
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(244, 248, 253, 0.46) 14%,
+    rgba(248, 250, 252, 0.60) 52%,
+    rgba(248, 250, 252, 0.72) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(15, 35, 65, 0.09),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.94),
-    inset 0 -1.5px 2px rgba(6, 182, 212, 0.20),
-    inset -1.25px 0 1.5px rgba(99, 102, 241, 0.12),
-    -26px 0 54px -14px rgba(15, 35, 65, 0.15),
-    0 18px 44px -18px rgba(15, 35, 65, 0.10),
-    -4px 0 16px -3px rgba(6, 182, 212, 0.12);
+    0 0 0 1px rgba(15, 35, 65, 0.11),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 2.5px 0 2px rgba(255, 255, 255, 1),
+    inset 7px 0 18px rgba(255, 255, 255, 0.78),
+    inset 0 -2.5px 5px rgba(15, 35, 65, 0.08),
+    inset -2px 0 4px rgba(15, 35, 65, 0.06),
+    -44px 0 82px -10px rgba(15, 35, 65, 0.24),
+    -14px 0 30px -4px rgba(15, 35, 65, 0.14),
+    0 24px 56px -18px rgba(15, 35, 65, 0.14);
 }
 
 .apple-page-glass-sheet.is-from-left {
   background: linear-gradient(
     270deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(242, 248, 255, 0.56) 26%,
-    rgba(248, 250, 252, 0.68) 100%
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(244, 248, 253, 0.46) 14%,
+    rgba(248, 250, 252, 0.60) 52%,
+    rgba(248, 250, 252, 0.72) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(15, 35, 65, 0.09),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-    inset -1.5px 0 1px rgba(255, 255, 255, 0.94),
-    inset 0 -1.5px 2px rgba(6, 182, 212, 0.20),
-    inset 1.25px 0 1.5px rgba(99, 102, 241, 0.12),
-    26px 0 54px -14px rgba(15, 35, 65, 0.15),
-    0 18px 44px -18px rgba(15, 35, 65, 0.10),
-    4px 0 16px -3px rgba(6, 182, 212, 0.12);
+    0 0 0 1px rgba(15, 35, 65, 0.11),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset -2.5px 0 2px rgba(255, 255, 255, 1),
+    inset -7px 0 18px rgba(255, 255, 255, 0.78),
+    inset 0 -2.5px 5px rgba(15, 35, 65, 0.08),
+    inset 2px 0 4px rgba(15, 35, 65, 0.06),
+    44px 0 82px -10px rgba(15, 35, 65, 0.24),
+    14px 0 30px -4px rgba(15, 35, 65, 0.14),
+    0 24px 56px -18px rgba(15, 35, 65, 0.14);
 }
 
 .dark .apple-page-glass-sheet {
-  -webkit-backdrop-filter: blur(20px) saturate(195%) brightness(1.07);
-  backdrop-filter: blur(20px) saturate(195%) brightness(1.07);
+  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
 }
 
 .dark .apple-page-glass-sheet.is-from-right {
   background: linear-gradient(
     90deg,
-    rgba(24, 44, 74, 0.66) 0%,
-    rgba(13, 25, 45, 0.54) 26%,
-    rgba(11, 21, 38, 0.66) 100%
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(16, 32, 56, 0.48) 14%,
+    rgba(11, 21, 38, 0.58) 52%,
+    rgba(11, 21, 38, 0.70) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.18),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.36),
-    inset 0 -1.5px 2px rgba(34, 211, 238, 0.26),
-    inset -1.25px 0 1.5px rgba(129, 140, 248, 0.20),
-    -30px 0 60px -14px rgba(0, 0, 0, 0.64),
-    0 18px 48px -16px rgba(0, 0, 0, 0.50),
-    -4px 0 18px -3px rgba(34, 211, 238, 0.18);
+    0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
+    inset 2.5px 0 2px rgba(255, 255, 255, 0.64),
+    inset 8px 0 20px rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.50),
+    -48px 0 90px -10px rgba(0, 0, 0, 0.75),
+    -16px 0 34px -4px rgba(0, 0, 0, 0.55),
+    0 24px 60px -16px rgba(0, 0, 0, 0.60);
 }
 
 .dark .apple-page-glass-sheet.is-from-left {
   background: linear-gradient(
     270deg,
-    rgba(24, 44, 74, 0.66) 0%,
-    rgba(13, 25, 45, 0.54) 26%,
-    rgba(11, 21, 38, 0.66) 100%
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(16, 32, 56, 0.48) 14%,
+    rgba(11, 21, 38, 0.58) 52%,
+    rgba(11, 21, 38, 0.70) 100%
   );
   box-shadow:
-    0 0 0 0.5px rgba(255, 255, 255, 0.18),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-    inset -1.5px 0 1px rgba(255, 255, 255, 0.36),
-    inset 0 -1.5px 2px rgba(34, 211, 238, 0.26),
-    inset 1.25px 0 1.5px rgba(129, 140, 248, 0.20),
-    30px 0 60px -14px rgba(0, 0, 0, 0.64),
-    0 18px 48px -16px rgba(0, 0, 0, 0.50),
-    4px 0 18px -3px rgba(34, 211, 238, 0.18);
+    0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
+    inset -2.5px 0 2px rgba(255, 255, 255, 0.64),
+    inset -8px 0 20px rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.50),
+    48px 0 90px -10px rgba(0, 0, 0, 0.75),
+    16px 0 34px -4px rgba(0, 0, 0, 0.55),
+    0 24px 60px -16px rgba(0, 0, 0, 0.60);
 }
 
-.apple-page-glass-sheen {
+/* Leading Curved Meniscus Optical Displacement Zone */
+.apple-page-liquid-meniscus {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  width: min(36vw, 380px);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(56, 189, 248, 0.10) 32%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(99, 102, 241, 0.08) 68%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  width: min(22vw, 180px);
   pointer-events: none;
+  -webkit-backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
 }
 
-.dark .apple-page-glass-sheen {
+@supports (backdrop-filter: url(#apple-page-meniscus-refraction)) {
+  .apple-page-liquid-meniscus {
+    -webkit-backdrop-filter: url(#apple-page-meniscus-refraction) saturate(185%) brightness(1.05);
+    backdrop-filter: url(#apple-page-meniscus-refraction) saturate(185%) brightness(1.05);
+  }
+}
+
+.apple-page-liquid-meniscus.is-left {
+  left: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(56, 189, 248, 0.14) 32%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(129, 140, 248, 0.12) 68%,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(251, 191, 36, 0.05) 3%,
+    rgba(56, 189, 248, 0.08) 7%,
+    rgba(15, 35, 65, 0.055) 16%,
     rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.apple-page-liquid-meniscus.is-right {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(251, 191, 36, 0.05) 3%,
+    rgba(56, 189, 248, 0.08) 7%,
+    rgba(15, 35, 65, 0.055) 16%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dark .apple-page-liquid-meniscus.is-left {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(251, 191, 36, 0.06) 3%,
+    rgba(56, 189, 248, 0.14) 8%,
+    rgba(0, 0, 0, 0.22) 18%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.dark .apple-page-liquid-meniscus.is-right {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(251, 191, 36, 0.06) 3%,
+    rgba(56, 189, 248, 0.14) 8%,
+    rgba(0, 0, 0, 0.22) 18%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Studio Specular & Fresnel Shadow Caustic Ribbon */
+.apple-page-glass-caustic {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  width: min(46vw, 520px);
+  pointer-events: none;
+  background: linear-gradient(
+    106deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(15, 35, 65, 0.045) 26%,
+    rgba(255, 255, 255, 0.88) 43%,
+    rgba(255, 255, 255, 0.96) 49%,
+    rgba(56, 189, 248, 0.09) 55%,
+    rgba(15, 35, 65, 0.055) 64%,
+    rgba(255, 255, 255, 0.42) 74%,
+    rgba(255, 255, 255, 0) 92%
+  );
+}
+
+.dark .apple-page-glass-caustic {
+  background: linear-gradient(
+    106deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 0, 0, 0.26) 26%,
+    rgba(255, 255, 255, 0.22) 44%,
+    rgba(255, 255, 255, 0.30) 49%,
+    rgba(56, 189, 248, 0.14) 55%,
+    rgba(0, 0, 0, 0.22) 64%,
+    rgba(255, 255, 255, 0.10) 74%,
+    rgba(255, 255, 255, 0) 92%
   );
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .apple-liquid-glass-pill { transform: none !important; }
-  .apple-liquid-glass-card { transform: none !important; }
-  .apple-page-glass-sheet, .apple-page-glass-sheen { display: none !important; }
+  .apple-liquid-glass-pill, .apple-liquid-glass-card, .apple-liquid-glass-item-droplet { transform: none !important; }
+  .apple-page-glass-sheet, .apple-page-liquid-meniscus, .apple-page-glass-caustic { display: none !important; }
 }
 @media print {
   nav, footer, .cv-print-button { display: none !important; }
-  .apple-page-glass-sheet, .apple-page-glass-sheen { display: none !important; }
+  .apple-page-glass-sheet, .apple-page-liquid-meniscus, .apple-page-glass-caustic { display: none !important; }
   main { padding-top: 0 !important; }
   body { background: white !important; color: black !important; }
   main * { color: #111 !important; text-shadow: none !important; }
