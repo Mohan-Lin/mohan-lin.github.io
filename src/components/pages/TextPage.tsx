@@ -12,19 +12,19 @@ interface TextPageProps {
 
 export default function TextPage({ config, content, embedded = false }: TextPageProps) {
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className={embedded ? "" : "max-w-3xl mx-auto"}
-        >
+        <div className={embedded ? "" : "max-w-3xl mx-auto"}>
             <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
             {config.description && (
                 <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 mb-8 max-w-2xl`}>
                     {config.description}
                 </p>
             )}
-            <div className="font-academic text-[15.5px] leading-[1.78] text-[#22344a] dark:text-slate-200">
+            <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: 0.03, ease: [0.22, 1, 0.36, 1] }}
+                className="font-academic text-[15.5px] leading-[1.78] text-[#22344a] dark:text-slate-200"
+            >
                 {config.education?.length ? (
                     <section aria-labelledby="cv-education">
                         <h2 id="cv-education" className="text-2xl font-serif font-bold text-primary mt-8 mb-4 nature-section-heading">
@@ -82,7 +82,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                 >
                     {content}
                 </ReactMarkdown>
-            </div>
-        </motion.div>
+            </motion.div>
+        </div>
     );
 }

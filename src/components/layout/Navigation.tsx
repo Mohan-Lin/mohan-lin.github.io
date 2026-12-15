@@ -45,6 +45,20 @@ export default function Navigation({
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState('');
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    if (pendingHref !== null) {
+      setPendingHref(null);
+    }
+  }
+
+  useEffect(() => {
+    if (!pendingHref) return;
+    const timer = window.setTimeout(() => setPendingHref(null), 1200);
+    return () => window.clearTimeout(timer);
+  }, [pendingHref]);
   const messages = useMessages();
   const navContainerRef = useRef<HTMLDivElement>(null);
   const hasInitializedPill = useRef(false);
@@ -178,7 +192,8 @@ export default function Navigation({
 
   const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
   const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
-  const indicatorHref = hoveredHref ?? activeHref;
+  const effectiveActiveHref = pendingHref ?? activeHref;
+  const indicatorHref = hoveredHref ?? effectiveActiveHref;
 
   const measureIndicator = useCallback(() => {
     const container = navContainerRef.current;
@@ -309,9 +324,9 @@ export default function Navigation({
             </defs>
           </svg>
           <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               'relative overflow-hidden transition-all duration-300 ease-out',
               scrolled
@@ -395,6 +410,7 @@ export default function Navigation({
                       {effectiveItems.map((item) => {
                         const isActive = isDesktopItemActive(item);
                         const href = getDesktopItemHref(item);
+                        const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
 
                         return (
                           <Link
@@ -402,16 +418,22 @@ export default function Navigation({
                             href={href}
                             data-nav-href={href}
                             prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
+                            onClick={() => {
+                              if (enableOnePageMode) {
+                                setActiveHash(`#${item.target}`);
+                              } else if (href !== pathname) {
+                                setPendingHref(href);
+                              }
+                            }}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
                               'relative z-10 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 select-none',
-                              isActive || hoveredHref === href
+                              isVisuallyActive || hoveredHref === href
                                 ? 'text-[#0f233c] dark:text-white font-semibold'
                                 : 'text-neutral-600 dark:text-slate-300/85'
                             )}
                           >
-                            {isActive && hoveredHref && hoveredHref !== activeHref && (
+                            {isVisuallyActive && hoveredHref && hoveredHref !== effectiveActiveHref && (
                               <span
                                 aria-hidden="true"
                                 className="pointer-events-none absolute inset-0 rounded-full bg-[#1e3a5f]/[0.055] dark:bg-sky-300/[0.08] ring-1 ring-inset ring-[#1e3a5f]/[0.07] dark:ring-white/10 transition-opacity duration-200"

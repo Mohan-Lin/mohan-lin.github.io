@@ -115,13 +115,13 @@ export default function Profile({ author, social, features, researchInterests }:
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="sticky top-8"
         >
             {/* Profile Image */}
-            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-[0_12px_28px_-8px_rgba(30,58,95,0.22)] ring-1 ring-[#1e3a5f]/10 dark:ring-sky-400/15 hover:shadow-xl transition-all duration-200 hover:scale-105">
+            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-[0_12px_28px_-8px_rgba(30,58,95,0.22)] ring-1 ring-[#1e3a5f]/10 dark:ring-sky-400/15 hover:shadow-xl transition-[transform,box-shadow] duration-200 hover:scale-105">
                 <Image
                     src={author.avatar}
                     alt={author.name}

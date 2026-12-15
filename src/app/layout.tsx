@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
+import PageTransition from '@/components/layout/PageTransition';
 import Footer from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
@@ -180,7 +181,7 @@ export default function RootLayout({
   return (
     <html
       lang={runtimeI18n.defaultLocale}
-      className={`scroll-smooth ${playfair.variable} ${sourceSerif.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${config.features.enable_one_page_mode ? 'scroll-smooth ' : ''}${playfair.variable} ${sourceSerif.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -222,8 +223,8 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16 lg:pt-20">
-              {children}
+            <main className="min-h-screen pt-16 lg:pt-20 overflow-x-clip">
+              <PageTransition>{children}</PageTransition>
             </main>
             <Footer
               initialYear={new Date().getFullYear()}
