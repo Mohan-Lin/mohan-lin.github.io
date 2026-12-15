@@ -2,6 +2,7 @@
 
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { LaminarBlock } from '@/components/layout/PageTransition';
 
 export interface NewsItem {
     date: string;
@@ -19,6 +20,7 @@ export default function News({ items, title }: NewsProps) {
     const sortedItems = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
     return (
+        <LaminarBlock step={2}>
         <section>
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="space-y-3.5">
@@ -43,5 +45,6 @@ export default function News({ items, title }: NewsProps) {
                 ))}
             </div>
         </section>
+        </LaminarBlock>
     );
 }

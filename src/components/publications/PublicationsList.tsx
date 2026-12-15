@@ -3,6 +3,7 @@
 import { Publication, PublicationType } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
 import FormattedBibTeXText from './FormattedBibTeXText';
+import { LaminarBlock } from '@/components/layout/PageTransition';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -28,17 +29,20 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     return (
         <div className="publications-page" lang="en">
-            <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}>
-                {config.title}
-            </h1>
+            <LaminarBlock step={0}>
+                <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}>
+                    {config.title}
+                </h1>
+            </LaminarBlock>
 
             <div className="space-y-12">
-                {visibleSections.map((section) => {
+                {visibleSections.map((section, visibleIdx) => {
                     // The bibliography supplies the date order within each category.
                     const { entries } = section;
 
                     return (
-                        <section key={section.id} aria-labelledby={section.id}>
+                        <LaminarBlock key={section.id} step={Math.min(visibleIdx + 1, 4)}>
+                        <section aria-labelledby={section.id}>
                             <h2 id={section.id} className="text-2xl font-serif font-bold text-primary nature-section-heading mb-6 scroll-mt-28">
                                 {section.title}
                             </h2>
@@ -85,6 +89,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 })}
                             </ol>
                         </section>
+                        </LaminarBlock>
                     );
                 })}
             </div>

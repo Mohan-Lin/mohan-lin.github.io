@@ -2,6 +2,7 @@
 
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { LaminarBlock } from '@/components/layout/PageTransition';
 
 interface AboutProps {
     content: string;
@@ -13,6 +14,7 @@ export default function About({ content, title }: AboutProps) {
     const resolvedTitle = title || messages.home.about;
 
     return (
+        <LaminarBlock step={1}>
         <section>
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="font-academic text-[16px] leading-[1.8] text-[#22344a] dark:text-slate-200">
@@ -46,5 +48,6 @@ export default function About({ content, title }: AboutProps) {
                 </ReactMarkdown>
             </div>
         </section>
+        </LaminarBlock>
     );
 }

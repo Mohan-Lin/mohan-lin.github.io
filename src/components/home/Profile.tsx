@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import {
     EnvelopeIcon,
@@ -14,7 +14,7 @@ import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
-import { ResearchPowerPdfWatermark } from '@/components/ui/PowerGridWatermarks';
+import ResearchInterestsGlassCard from '@/components/home/ResearchInterestsGlassCard';
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -44,6 +44,7 @@ interface ProfileProps {
 
 export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
     const messages = useMessages();
+    const prefersReducedMotion = Boolean(useReducedMotion());
 
     const [hasLiked, setHasLiked] = useState(false);
     const [showThanks, setShowThanks] = useState(false);
@@ -116,16 +117,28 @@ export default function Profile({ author, social, features, researchInterests }:
     return (
         <div className="sticky top-8">
             {/* Profile Image */}
-            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-[0_12px_28px_-8px_rgba(30,58,95,0.22)] ring-1 ring-[#1e3a5f]/10 dark:ring-sky-400/15 hover:shadow-xl transition-[transform,box-shadow] duration-200 hover:scale-105">
+            <motion.div
+                whileHover={prefersReducedMotion ? undefined : { y: -2.5, scale: 1.012 }}
+                transition={{ type: 'spring', stiffness: 190, damping: 26, mass: 0.85 }}
+                className="group relative w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden ring-1 ring-[#1e3a5f]/12 dark:ring-sky-300/18 shadow-[0_12px_28px_-8px_rgba(30,58,95,0.20),0_2px_6px_-1px_rgba(15,35,65,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(30,58,95,0.26),0_6px_16px_-4px_rgba(6,182,212,0.16)] dark:hover:shadow-[0_22px_44px_-12px_rgba(0,0,0,0.62),0_6px_18px_-4px_rgba(56,189,248,0.20)] transition-shadow duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            >
                 <Image
                     src={author.avatar}
                     alt={author.name}
                     width={256}
                     height={256}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.032] will-change-transform"
                     priority
                 />
-            </div>
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/45 dark:ring-white/15"
+                />
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.20)_0%,rgba(255,255,255,0)_44%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                />
+            </motion.div>
 
             {/* Name and Title */}
             <div className="text-center mb-6">
@@ -309,21 +322,10 @@ export default function Profile({ author, social, features, researchInterests }:
 
             {/* Research Interests */}
             {researchInterests && researchInterests.length > 0 && (
-                <div className="relative overflow-hidden rounded-xl p-4 mb-6 bg-gradient-to-br from-[#f1f7fd] to-[#e7f1fb] dark:from-[#11223a] dark:to-[#0d1a2d] border border-[#1e3a5f]/15 dark:border-sky-400/20 shadow-sm hover:shadow-md transition-all duration-200">
-                    <span
-                        aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#1e3a5f] via-[#0891b2] to-[#06b6d4]"
-                    />
-                    <ResearchPowerPdfWatermark />
-                    <div className="relative z-10">
-                        <h3 className="font-sans font-bold text-primary mb-2.5">{messages.profile.researchInterests}</h3>
-                        <div className="space-y-1.5 text-[13px] font-medium text-[#1e3550] dark:text-slate-200">
-                            {researchInterests.map((interest, index) => (
-                                <div key={index}>{interest}</div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+                <ResearchInterestsGlassCard
+                    title={messages.profile.researchInterests}
+                    interests={researchInterests}
+                />
             )}
 
             {/* Keep the third-party widget isolated from React and site styles. */}

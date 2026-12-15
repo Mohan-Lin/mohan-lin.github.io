@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from '@/components/publications/FormattedBibTeXText';
+import { LaminarBlock } from '@/components/layout/PageTransition';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
@@ -17,6 +18,7 @@ export default function SelectedPublications({ publications, title, enableOnePag
     const resolvedTitle = title || messages.home.selectedPublications;
 
     return (
+        <LaminarBlock step={2}>
         <section>
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
@@ -68,5 +70,6 @@ export default function SelectedPublications({ publications, title, enableOnePag
                 ))}
             </div>
         </section>
+        </LaminarBlock>
     );
 }
