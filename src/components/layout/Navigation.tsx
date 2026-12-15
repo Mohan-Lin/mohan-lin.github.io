@@ -1,12 +1,17 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   motion,
   AnimatePresence,
+  useSpring,
+  useTransform,
   useMotionValue,
+  useMotionTemplate,
+  useVelocity,
+  useReducedMotion,
 } from 'framer-motion';
 import { Disclosure } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -14,7 +19,6 @@ import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import LanguageToggle from '@/components/ui/LanguageToggle';
 import { HeaderPowerContourWatermark } from '@/components/ui/PowerGridWatermarks';
-import LiquidGlassTouchLens from '@/components/ui/LiquidGlassTouchLens';
 import type { SiteConfig } from '@/lib/config';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import { useMessages } from '@/lib/i18n/useMessages';
@@ -27,63 +31,6 @@ interface NavigationProps {
   i18n: I18nRuntimeConfig;
   itemsByLocale?: Record<string, SiteConfig['navigation']>;
   siteTitleByLocale?: Record<string, string>;
-}
-
-interface NavTrackMirrorProps {
-  items: SiteConfig['navigation'];
-  isDesktopItemActive: (item: SiteConfig['navigation'][number]) => boolean;
-  getDesktopItemHref: (item: SiteConfig['navigation'][number]) => string;
-  pendingHref: string | null;
-  hoveredHref: string | null;
-}
-
-function NavTrackMirror({
-  items,
-  isDesktopItemActive,
-  getDesktopItemHref,
-  pendingHref,
-  hoveredHref,
-}: NavTrackMirrorProps) {
-  return (
-    <div
-      aria-hidden="true"
-      className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5 select-none"
-    >
-      {items.map((item) => {
-        const isActive = isDesktopItemActive(item);
-        const href = getDesktopItemHref(item);
-        const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
-
-        return (
-          <span
-            key={item.target}
-            className={cn(
-              'relative z-10 px-3.5 py-1.5 text-sm font-medium rounded-full select-none',
-              isVisuallyActive || hoveredHref === href
-                ? 'text-[#0f233c] dark:text-white font-semibold'
-                : 'text-neutral-600 dark:text-slate-300/85'
-            )}
-          >
-            {isVisuallyActive && (
-              <span
-                aria-hidden="true"
-                className="apple-nav-active-pill pointer-events-none absolute inset-0 rounded-full"
-              />
-            )}
-            <span className="relative z-10 inline-grid items-center">
-              <span className="col-start-1 row-start-1">{item.title}</span>
-              <span
-                aria-hidden="true"
-                className="col-start-1 row-start-1 font-semibold invisible select-none"
-              >
-                {item.title}
-              </span>
-            </span>
-          </span>
-        );
-      })}
-    </div>
-  );
 }
 
 export default function Navigation({
@@ -114,13 +61,61 @@ export default function Navigation({
     return () => window.clearTimeout(timer);
   }, [pendingHref]);
   const messages = useMessages();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const navContainerRef = useRef<HTMLDivElement>(null);
-  const [isTrackHovered, setIsTrackHovered] = useState(false);
-  const [isTrackPressed, setIsTrackPressed] = useState(false);
-  const [trackSize, setTrackSize] = useState({ width: 520, height: 40 });
+  const hasInitializedPill = useRef(false);
+  const [indicatorStyle, setIndicatorStyle] = useState<{
+    left: number;
+    width: number;
+    top: number;
+    height: number;
+  } | null>(null);
 
-  const mouseX = useMotionValue(48);
-  const mouseY = useMotionValue(20);
+  const pillCenterX = useSpring(0, { stiffness: 320, damping: 28, mass: 0.56 });
+  const pillWidth = useSpring(24, { stiffness: 350, damping: 30, mass: 0.52 });
+  const pillTop = useSpring(4, { stiffness: 420, damping: 32 });
+  const pillHeight = useSpring(32, { stiffness: 420, damping: 32 });
+  const magX = useSpring(0, { stiffness: 300, damping: 24, mass: 0.5 });
+  const magY = useSpring(0, { stiffness: 300, damping: 24, mass: 0.5 });
+  const hoverBoost = useSpring(1, { stiffness: 360, damping: 25 });
+  const pressSquishX = useSpring(1, { stiffness: 520, damping: 26 });
+  const pressSquishY = useSpring(1, { stiffness: 520, damping: 26 });
+
+  const pillLeft = useTransform([pillCenterX, pillWidth], ([cx, w]) =>
+    Number(cx) - Number(w) * 0.5
+  );
+  const rawVx = useVelocity(pillCenterX);
+  const smoothVx = useSpring(rawVx, { stiffness: 190, damping: 23, mass: 0.48 });
+  const velocityStretchX = useTransform(smoothVx, (vx) =>
+    prefersReducedMotion ? 1 : 1 + Math.min(0.085, Math.abs(Number(vx)) / 2400)
+  );
+  const velocitySquashY = useTransform(smoothVx, (vx) =>
+    prefersReducedMotion
+      ? 1
+      : 1 / (1 + Math.min(0.085, Math.abs(Number(vx)) / 2400) * 0.44)
+  );
+  const scaleX = useTransform(
+    [velocityStretchX, hoverBoost, pressSquishX],
+    ([vsx, hb, px]) => Number(vsx) * Number(hb) * Number(px)
+  );
+  const scaleY = useTransform(
+    [velocitySquashY, hoverBoost, pressSquishY],
+    ([vsy, hb, py]) => Number(vsy) * (1 + (Number(hb) - 1) * 0.65) * Number(py)
+  );
+  const shadowOffsetX = useTransform([magX, smoothVx], ([mx, vx]) =>
+    Number(mx) + (prefersReducedMotion ? 0 : Math.max(-3.5, Math.min(3.5, -Number(vx) / 360)))
+  );
+  const shadowOffsetY = useTransform(magY, (my) => Number(my) + 2);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const localX = useTransform([mouseX, pillLeft], ([mx, l]) => Number(mx) - Number(l));
+  const localY = useTransform([mouseY, pillTop], ([my, t]) => Number(my) - Number(t));
+  const rimAngle = useSpring(135, { stiffness: 220, damping: 26 });
+
+  const rimBg = useMotionTemplate`conic-gradient(from ${rimAngle}deg at 50% 50%, rgba(255, 255, 255, 0.98) 0deg, rgba(255, 255, 255, 0.24) 62deg, rgba(15, 23, 42, 0.08) 120deg, rgba(255, 255, 255, 0.88) 182deg, rgba(255, 255, 255, 0.20) 246deg, rgba(15, 23, 42, 0.08) 304deg, rgba(255, 255, 255, 0.98) 360deg)`;
+  const glareBg = useMotionTemplate`radial-gradient(62px circle at ${localX}px ${localY}px, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.16) 46%, rgba(255, 255, 255, 0) 78%)`;
+  const trackSheenBg = useMotionTemplate`radial-gradient(110px 40px at ${mouseX}px ${mouseY}px, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(255, 255, 255, 0) 84%)`;
   const resolvedLocale = i18n.enabled ? locale : i18n.defaultLocale;
 
   const effectiveItems = useMemo(() => {
@@ -200,48 +195,100 @@ export default function Navigation({
   const getDesktopItemHref = (item: SiteConfig['navigation'][number]) =>
     enableOnePageMode ? `/#${item.target}` : item.href;
 
+  const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
+  const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
+  const effectiveActiveHref = pendingHref ?? activeHref;
+  const indicatorHref = hoveredHref ?? effectiveActiveHref;
+
+  const measureIndicator = useCallback(() => {
+    const container = navContainerRef.current;
+    if (!container || !indicatorHref) {
+      setIndicatorStyle(null);
+      return;
+    }
+    const el = container.querySelector<HTMLElement>(
+      `[data-nav-href="${CSS.escape(indicatorHref)}"]`
+    );
+    if (!el) {
+      setIndicatorStyle(null);
+      return;
+    }
+    setIndicatorStyle({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      top: el.offsetTop,
+      height: el.offsetHeight,
+    });
+  }, [indicatorHref]);
+
+  useEffect(() => {
+    measureIndicator();
+  }, [measureIndicator, effectiveItems, resolvedLocale]);
+
   useEffect(() => {
     const el = navContainerRef.current;
     if (!el) return;
-
-    const syncSize = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setTrackSize({ width: rect.width, height: rect.height });
-      }
-    };
-
-    syncSize();
-    const ro = new ResizeObserver(syncSize);
+    const ro = new ResizeObserver(measureIndicator);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [effectiveItems, resolvedLocale]);
+    window.addEventListener('resize', measureIndicator);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureIndicator);
+    };
+  }, [measureIndicator]);
 
-  const handleNavMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    const container = navContainerRef.current;
-    if (container) {
-      const rect = container.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setTrackSize({ width: rect.width, height: rect.height });
-      }
-      mouseX.jump(e.clientX - rect.left);
-      mouseY.jump(e.clientY - rect.top);
+  useEffect(() => {
+    if (!indicatorStyle) return;
+    const targetCenterX = indicatorStyle.left + indicatorStyle.width * 0.5;
+
+    if (!hasInitializedPill.current || prefersReducedMotion) {
+      hasInitializedPill.current = true;
+      pillCenterX.jump(targetCenterX);
+      pillWidth.jump(indicatorStyle.width);
+      pillTop.jump(indicatorStyle.top);
+      pillHeight.jump(indicatorStyle.height);
+      return;
     }
-    setIsTrackHovered(true);
-  };
+
+    pillCenterX.set(targetCenterX);
+    pillWidth.set(indicatorStyle.width);
+    pillTop.set(indicatorStyle.top);
+    pillHeight.set(indicatorStyle.height);
+  }, [indicatorStyle, pillCenterX, pillWidth, pillTop, pillHeight, prefersReducedMotion]);
+
+  useEffect(() => {
+    hoverBoost.set(!prefersReducedMotion && hoveredHref ? 1.026 : 1);
+  }, [hoveredHref, hoverBoost, prefersReducedMotion]);
 
   const handleNavMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const container = navContainerRef.current;
     if (!container) return;
     const rect = container.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    mouseX.set(mx);
+    mouseY.set(my);
+    const centerX = pillCenterX.get();
+    const centerY = pillTop.get() + pillHeight.get() * 0.5;
+    if (!prefersReducedMotion) {
+      magX.set(Math.max(-2.8, Math.min(2.8, (mx - centerX) * 0.1)));
+      magY.set(Math.max(-1.2, Math.min(1.2, (my - centerY) * 0.12)));
+    }
+    const rawDeg = (Math.atan2(my - centerY, mx - centerX) * 180) / Math.PI + 90;
+    const currentDeg = rimAngle.get();
+    const delta = ((((rawDeg - currentDeg) % 360) + 540) % 360) - 180;
+    rimAngle.set(currentDeg + delta);
   };
 
   const handleNavMouseLeave = () => {
-    setIsTrackHovered(false);
-    setIsTrackPressed(false);
     setHoveredHref(null);
+    magX.set(0);
+    magY.set(0);
+    pressSquishX.set(1);
+    pressSquishY.set(1);
+    const currentDeg = rimAngle.get();
+    const delta = ((((135 - currentDeg) % 360) + 540) % 360) - 180;
+    rimAngle.set(currentDeg + delta);
   };
 
   return (
@@ -284,82 +331,129 @@ export default function Navigation({
                   <div className="ml-10 flex items-center space-x-3">
                     <div
                       ref={navContainerRef}
-                      className="relative overflow-visible select-none"
-                      onMouseEnter={handleNavMouseEnter}
+                      className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5 overflow-visible select-none"
                       onMouseMove={handleNavMouseMove}
                       onMouseLeave={handleNavMouseLeave}
-                      onPointerDown={() => setIsTrackPressed(true)}
-                      onPointerUp={() => setIsTrackPressed(false)}
-                      onPointerCancel={() => setIsTrackPressed(false)}
+                      onPointerDown={() => {
+                        if (!prefersReducedMotion) {
+                          pressSquishX.set(1.04);
+                          pressSquishY.set(0.945);
+                        }
+                      }}
+                      onPointerUp={() => {
+                        pressSquishX.set(1);
+                        pressSquishY.set(1);
+                      }}
+                      onPointerCancel={() => {
+                        pressSquishX.set(1);
+                        pressSquishY.set(1);
+                      }}
                     >
-                      <div className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5">
-                        {effectiveItems.map((item) => {
-                          const isActive = isDesktopItemActive(item);
-                          const href = getDesktopItemHref(item);
-                          const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
-
-                          return (
-                            <Link
-                              key={item.target}
-                              href={href}
-                              data-nav-href={href}
-                              prefetch={true}
-                              scroll={enableOnePageMode ? true : false}
-                              onClick={() => {
-                                if (enableOnePageMode) {
-                                  setActiveHash(`#${item.target}`);
-                                } else if (href !== pathname) {
-                                  setPendingHref(href);
-                                }
-                              }}
-                              onMouseEnter={() => setHoveredHref(href)}
-                              className={cn(
-                                'relative z-10 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 select-none',
-                                isVisuallyActive || hoveredHref === href
-                                  ? 'text-[#0f233c] dark:text-white font-semibold'
-                                  : 'text-neutral-600 dark:text-slate-300/85'
-                              )}
-                            >
-                              {isVisuallyActive && (
-                                <span
-                                  aria-hidden="true"
-                                  className="apple-nav-active-pill pointer-events-none absolute inset-0 rounded-full"
-                                />
-                              )}
-                              <span className="relative z-10 inline-grid items-center">
-                                <span className="col-start-1 row-start-1">{item.title}</span>
-                                <span
-                                  aria-hidden="true"
-                                  className="col-start-1 row-start-1 font-semibold invisible select-none"
-                                >
-                                  {item.title}
-                                </span>
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-
-                      <LiquidGlassTouchLens
-                        active={isTrackHovered}
-                        pointerX={mouseX}
-                        pointerY={mouseY}
-                        pressed={isTrackPressed}
-                        width={92}
-                        height={46}
-                        magnification={1.15}
-                        backdropClassName="bg-[#f8fafc] dark:bg-[#0b1526]"
-                        cardWidth={trackSize.width}
-                        cardHeight={trackSize.height}
-                      >
-                        <NavTrackMirror
-                          items={effectiveItems}
-                          isDesktopItemActive={isDesktopItemActive}
-                          getDesktopItemHref={getDesktopItemHref}
-                          pendingHref={pendingHref}
-                          hoveredHref={hoveredHref}
+                      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full z-0">
+                        <motion.span
+                          className={cn(
+                            'absolute inset-0 transition-opacity duration-300',
+                            hoveredHref ? 'opacity-100' : 'opacity-0'
+                          )}
+                          style={{ background: trackSheenBg }}
                         />
-                      </LiquidGlassTouchLens>
+                      </div>
+                      {indicatorStyle && (
+                        <>
+                          <motion.div
+                            aria-hidden="true"
+                            className={cn(
+                              'apple-liquid-glass-pill-shadow pointer-events-none absolute z-[1]',
+                              hoveredHref && 'is-hovered'
+                            )}
+                            style={{
+                              left: pillLeft,
+                              width: pillWidth,
+                              top: pillTop,
+                              height: pillHeight,
+                              x: shadowOffsetX,
+                              y: shadowOffsetY,
+                              scaleX,
+                              scaleY,
+                            }}
+                          />
+                          <motion.div
+                            aria-hidden="true"
+                            className={cn(
+                              'apple-liquid-glass-pill absolute pointer-events-none overflow-hidden z-[2]',
+                              hoveredHref && 'is-hovered'
+                            )}
+                            style={{
+                              left: pillLeft,
+                              width: pillWidth,
+                              top: pillTop,
+                              height: pillHeight,
+                              x: magX,
+                              y: magY,
+                              scaleX,
+                              scaleY,
+                            }}
+                          >
+                            <span className="apple-liquid-glass-pill-meniscus pointer-events-none absolute inset-0 rounded-full" />
+                            <motion.span
+                              className={cn(
+                                'pointer-events-none absolute inset-0 rounded-full transition-opacity duration-200',
+                                hoveredHref ? 'opacity-100' : 'opacity-30'
+                              )}
+                              style={{ background: glareBg }}
+                            />
+                            <motion.span
+                              className="apple-liquid-glass-rim"
+                              style={{ background: rimBg }}
+                            />
+                          </motion.div>
+                        </>
+                      )}
+                      {effectiveItems.map((item) => {
+                        const isActive = isDesktopItemActive(item);
+                        const href = getDesktopItemHref(item);
+                        const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
+
+                        return (
+                          <Link
+                            key={item.target}
+                            href={href}
+                            data-nav-href={href}
+                            prefetch={true}
+                            scroll={enableOnePageMode ? true : false}
+                            onClick={() => {
+                              if (enableOnePageMode) {
+                                setActiveHash(`#${item.target}`);
+                              } else if (href !== pathname) {
+                                setPendingHref(href);
+                              }
+                            }}
+                            onMouseEnter={() => setHoveredHref(href)}
+                            className={cn(
+                              'relative z-10 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 select-none',
+                              isVisuallyActive || hoveredHref === href
+                                ? 'text-[#0f233c] dark:text-white font-semibold'
+                                : 'text-neutral-600 dark:text-slate-300/85'
+                            )}
+                          >
+                            {isVisuallyActive && hoveredHref && hoveredHref !== effectiveActiveHref && (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-full bg-white/55 dark:bg-white/[0.07] ring-1 ring-inset ring-[#1e3a5f]/[0.07] dark:ring-white/10 transition-opacity duration-200"
+                              />
+                            )}
+                            <span className="relative z-10 inline-grid items-center">
+                              <span className="col-start-1 row-start-1">{item.title}</span>
+                              <span
+                                aria-hidden="true"
+                                className="col-start-1 row-start-1 font-semibold invisible select-none"
+                              >
+                                {item.title}
+                              </span>
+                            </span>
+                          </Link>
+                        );
+                      })}
                     </div>
                     <LanguageToggle i18n={i18n} />
                     <ThemeToggle />
