@@ -1,7 +1,9 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import {
   motion,
+  useMotionTemplate,
   useReducedMotion,
   useSpring,
   useTransform,
@@ -9,8 +11,83 @@ import {
   type MotionValue,
 } from 'framer-motion';
 
-const CAPSULE_LENS_PNG_DATA_URI =
-  'data:image/png;base64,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';
+const CAPSULE_RIM_LENS_PNG =
+  'data:image/png;base64,' +
+  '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';
+
+const MAGNIFICATION = 1.15;
 
 interface LiquidGlassTouchLensProps {
   active: boolean;
@@ -19,6 +96,9 @@ interface LiquidGlassTouchLensProps {
   pressed?: boolean;
   width?: number;
   height?: number;
+  cardWidth: number;
+  cardHeight: number;
+  children: React.ReactNode;
 }
 
 export default function LiquidGlassTouchLens({
@@ -26,31 +106,114 @@ export default function LiquidGlassTouchLens({
   pointerX,
   pointerY,
   pressed = false,
-  width = 76,
-  height = 46,
+  width = 108,
+  height = 62,
+  cardWidth,
+  cardHeight,
+  children,
 }: LiquidGlassTouchLensProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const wasActiveRef = useRef(false);
 
-  const lensX = useSpring(pointerX, { stiffness: 360, damping: 28, mass: 0.45 });
-  const lensY = useSpring(pointerY, { stiffness: 360, damping: 28, mass: 0.45 });
+  const lensX = useSpring(pointerX, { stiffness: 280, damping: 25, mass: 0.52 });
+  const lensY = useSpring(pointerY, { stiffness: 280, damping: 25, mass: 0.52 });
 
-  const velX = useVelocity(lensX);
-  const velY = useVelocity(lensY);
+  const rawVx = useVelocity(lensX);
+  const rawVy = useVelocity(lensY);
+  const smoothVx = useSpring(rawVx, { stiffness: 150, damping: 22, mass: 0.6 });
+  const smoothVy = useSpring(rawVy, { stiffness: 150, damping: 22, mass: 0.6 });
+
+  const bloomScale = useSpring(0.45, { stiffness: 340, damping: 23, mass: 0.62 });
+  const bloomOpacity = useSpring(0, { stiffness: 360, damping: 30 });
+  const pressScale = useSpring(1, { stiffness: 420, damping: 24, mass: 0.5 });
+
+  useEffect(() => {
+    if (active && !wasActiveRef.current) {
+      wasActiveRef.current = true;
+      lensX.jump(pointerX.get());
+      lensY.jump(pointerY.get());
+      smoothVx.jump(0);
+      smoothVy.jump(0);
+      if (prefersReducedMotion) {
+        bloomScale.jump(1);
+        bloomOpacity.jump(1);
+      } else {
+        bloomScale.jump(0.48);
+        bloomScale.set(1);
+        bloomOpacity.set(1);
+      }
+    } else if (!active && wasActiveRef.current) {
+      wasActiveRef.current = false;
+      if (prefersReducedMotion) {
+        bloomOpacity.jump(0);
+      } else {
+        bloomScale.set(0.52);
+        bloomOpacity.set(0);
+      }
+    }
+  }, [
+    active,
+    pointerX,
+    pointerY,
+    lensX,
+    lensY,
+    smoothVx,
+    smoothVy,
+    bloomScale,
+    bloomOpacity,
+    prefersReducedMotion,
+  ]);
+
+  useEffect(() => {
+    pressScale.set(!prefersReducedMotion && pressed ? 1.11 : 1);
+  }, [pressed, pressScale, prefersReducedMotion]);
+
+  const stretchX = useTransform([smoothVx, smoothVy], ([vx, vy]) => {
+    const ax = Math.min(0.11, Math.abs(Number(vx)) / 2200);
+    const ay = Math.min(0.11, Math.abs(Number(vy)) / 2200);
+    return (1 + ax) / (1 + ay * 0.52);
+  });
+
+  const stretchY = useTransform([smoothVx, smoothVy], ([vx, vy]) => {
+    const ax = Math.min(0.11, Math.abs(Number(vx)) / 2200);
+    const ay = Math.min(0.11, Math.abs(Number(vy)) / 2200);
+    return (1 + ay) / (1 + ax * 0.52);
+  });
+
+  const finalScaleX = useTransform(
+    [bloomScale, pressScale, stretchX],
+    ([b, p, sx]) => Number(b) * Number(p) * (prefersReducedMotion ? 1 : Number(sx))
+  );
+
+  const finalScaleY = useTransform(
+    [bloomScale, pressScale, stretchY],
+    ([b, p, sy]) => Number(b) * Number(p) * (prefersReducedMotion ? 1 : Number(sy))
+  );
+
+  const tiltRotate = useTransform([smoothVx, smoothVy], ([vx, vy]) =>
+    prefersReducedMotion
+      ? 0
+      : Math.max(-4, Math.min(4, (Number(vx) * Number(vy)) / 95000))
+  );
 
   const centeredX = useTransform(lensX, (x) => x - width / 2);
   const centeredY = useTransform(lensY, (y) => y - height / 2);
+  const innerOffsetX = useTransform(lensX, (x) => width / 2 - x * MAGNIFICATION);
+  const innerOffsetY = useTransform(lensY, (y) => height / 2 - y * MAGNIFICATION);
 
-  const stretchX = useTransform([velX, velY], ([vx, vy]) => {
-    const sx = 1 + Math.min(0.07, Math.abs(Number(vx)) / 3200);
-    const sy = 1 - Math.min(0.04, Math.abs(Number(vy)) / 4200);
-    return Math.max(0.95, Math.min(1.07, sx * sy));
-  });
+  const shadowX = useTransform(
+    [centeredX, smoothVx],
+    ([cx, vx]) => Number(cx) + Math.max(-4, Math.min(4, -Number(vx) / 340))
+  );
+  const shadowY = useTransform(
+    [centeredY, smoothVy],
+    ([cy, vy]) => Number(cy) + 4 + Math.max(-3, Math.min(3, -Number(vy) / 380))
+  );
 
-  const stretchY = useTransform([velX, velY], ([vx, vy]) => {
-    const sy = 1 + Math.min(0.07, Math.abs(Number(vy)) / 3200);
-    const sx = 1 - Math.min(0.04, Math.abs(Number(vx)) / 4200);
-    return Math.max(0.95, Math.min(1.07, sy * sx));
-  });
+  const rimAngle = useTransform([smoothVx, smoothVy], ([vx, vy]) =>
+    135 + Math.max(-38, Math.min(38, (Number(vx) - Number(vy)) / 32))
+  );
+  const rimBg = useMotionTemplate`conic-gradient(from ${rimAngle}deg at 50% 50%, rgba(255, 255, 255, 0.96) 0deg, rgba(255, 255, 255, 0.22) 64deg, rgba(15, 23, 42, 0.08) 120deg, rgba(255, 255, 255, 0.88) 182deg, rgba(255, 255, 255, 0.20) 248deg, rgba(15, 23, 42, 0.08) 304deg, rgba(255, 255, 255, 0.96) 360deg)`;
 
   return (
     <>
@@ -61,60 +224,132 @@ export default function LiquidGlassTouchLens({
         <defs>
           <filter
             id="apple-touch-pill-lens"
-            x="-15%"
-            y="-15%"
-            width="130%"
-            height="130%"
+            filterUnits="objectBoundingBox"
+            primitiveUnits="objectBoundingBox"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
             colorInterpolationFilters="sRGB"
           >
             <feImage
-              href={CAPSULE_LENS_PNG_DATA_URI}
+              href={CAPSULE_RIM_LENS_PNG}
               x="0"
               y="0"
-              width="100%"
-              height="100%"
+              width="1"
+              height="1"
               preserveAspectRatio="none"
               result="lensMap"
             />
             <feDisplacementMap
               in="SourceGraphic"
               in2="lensMap"
-              scale="11"
+              scale="0.19"
               xChannelSelector="R"
               yChannelSelector="G"
+              result="dispR"
             />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="lensMap"
+              scale="0.23"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispG"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="lensMap"
+              scale="0.27"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispB"
+            />
+            <feColorMatrix
+              in="dispR"
+              type="matrix"
+              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyR"
+            />
+            <feColorMatrix
+              in="dispG"
+              type="matrix"
+              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+              result="onlyG"
+            />
+            <feColorMatrix
+              in="dispB"
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+              result="onlyB"
+            />
+            <feBlend in="onlyR" in2="onlyG" mode="screen" result="rg" />
+            <feBlend in="rg" in2="onlyB" mode="screen" result="rgb" />
+            <feColorMatrix in="rgb" type="saturate" values="1.22" />
           </filter>
         </defs>
       </svg>
 
+      {/* Velocity-lagging floating elevation shadow */}
+      <motion.div
+        aria-hidden="true"
+        className="apple-touch-glass-lens-shadow pointer-events-none absolute top-0 left-0 z-[19]"
+        style={{
+          width,
+          height,
+          x: shadowX,
+          y: shadowY,
+          opacity: bloomOpacity,
+          scaleX: finalScaleX,
+          scaleY: finalScaleY,
+          rotate: tiltRotate,
+        }}
+      />
+
+      {/* Color-adaptive optical refraction capsule lens */}
       <motion.div
         aria-hidden="true"
         className="apple-touch-glass-lens pointer-events-none absolute top-0 left-0 overflow-hidden z-20"
-        initial={false}
-        animate={{
-          opacity: active ? 1 : 0,
-          scale: active ? (pressed ? 1.07 : 1) : 0.68,
-        }}
-        transition={{
-          duration: prefersReducedMotion ? 0.01 : 0.22,
-          ease: [0.16, 1, 0.3, 1],
-        }}
         style={{
           width,
           height,
           x: centeredX,
           y: centeredY,
-          scaleX: prefersReducedMotion ? 1 : stretchX,
-          scaleY: prefersReducedMotion ? 1 : stretchY,
+          opacity: bloomOpacity,
+          scaleX: finalScaleX,
+          scaleY: finalScaleY,
+          rotate: tiltRotate,
         }}
       >
-        {/* Top curved specular reflection dome matching WWDC pill highlight */}
+        <div
+          className="absolute inset-0 overflow-hidden bg-background"
+          style={{ filter: 'url(#apple-touch-pill-lens)' }}
+        >
+          <motion.div
+            className="origin-top-left"
+            style={{
+              width: Math.max(1, cardWidth),
+              height: Math.max(1, cardHeight),
+              x: innerOffsetX,
+              y: innerOffsetY,
+              scale: MAGNIFICATION,
+            }}
+          >
+            {children}
+          </motion.div>
+        </div>
+
+        {/* Colorless curved meniscus edge sheen */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 top-[2px] h-[36%] rounded-full bg-gradient-to-b from-white/85 via-white/30 to-transparent dark:from-white/35 dark:via-white/10"
+          className="apple-touch-glass-lens-meniscus pointer-events-none absolute inset-0 rounded-full"
         />
-        {/* Crisp meniscus rim */}
-        <span aria-hidden="true" className="apple-touch-glass-lens-rim" />
+        {/* Dynamic colorless specular rim */}
+        <motion.span
+          aria-hidden="true"
+          className="apple-touch-glass-lens-rim"
+          style={{ background: rimBg }}
+        />
       </motion.div>
     </>
   );
