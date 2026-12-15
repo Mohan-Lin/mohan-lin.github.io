@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import {
   motion,
   useMotionTemplate,
@@ -10,6 +10,7 @@ import {
   useVelocity,
   type MotionValue,
 } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 const CAPSULE_RIM_LENS_PNG =
   'data:image/png;base64,' +
@@ -87,7 +88,7 @@ const CAPSULE_RIM_LENS_PNG =
   'wMbHsHE5Npdi27biwT4em2+fnys8L1OP2UrMbcTuUsw9h9llmHkSU0sx8cQ8bqFPYHQphp/E0DIMPocdpRjciKFKDNcXbyXm7fcD/0dixflnsjBKq8XEnvl7' +
   'iP+vw/wejNVirKk4FyX2414e/z/rQRdZErE8BQAAAABJRU5ErkJggg==';
 
-const MAGNIFICATION = 1.15;
+const DEFAULT_MAGNIFICATION = 1.15;
 
 interface LiquidGlassTouchLensProps {
   active: boolean;
@@ -96,6 +97,8 @@ interface LiquidGlassTouchLensProps {
   pressed?: boolean;
   width?: number;
   height?: number;
+  magnification?: number;
+  backdropClassName?: string;
   cardWidth: number;
   cardHeight: number;
   children: React.ReactNode;
@@ -108,11 +111,15 @@ export default function LiquidGlassTouchLens({
   pressed = false,
   width = 108,
   height = 62,
+  magnification = DEFAULT_MAGNIFICATION,
+  backdropClassName = 'bg-background',
   cardWidth,
   cardHeight,
   children,
 }: LiquidGlassTouchLensProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const rawId = useId();
+  const filterId = `apple-touch-pill-lens-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const wasActiveRef = useRef(false);
 
   const lensX = useSpring(pointerX, { stiffness: 280, damping: 25, mass: 0.52 });
@@ -198,8 +205,8 @@ export default function LiquidGlassTouchLens({
 
   const centeredX = useTransform(lensX, (x) => x - width / 2);
   const centeredY = useTransform(lensY, (y) => y - height / 2);
-  const innerOffsetX = useTransform(lensX, (x) => width / 2 - x * MAGNIFICATION);
-  const innerOffsetY = useTransform(lensY, (y) => height / 2 - y * MAGNIFICATION);
+  const innerOffsetX = useTransform(lensX, (x) => width / 2 - x * magnification);
+  const innerOffsetY = useTransform(lensY, (y) => height / 2 - y * magnification);
 
   const shadowX = useTransform(
     [centeredX, smoothVx],
@@ -223,7 +230,7 @@ export default function LiquidGlassTouchLens({
       >
         <defs>
           <filter
-            id="apple-touch-pill-lens"
+            id={filterId}
             filterUnits="objectBoundingBox"
             primitiveUnits="objectBoundingBox"
             x="0%"
@@ -322,8 +329,8 @@ export default function LiquidGlassTouchLens({
         }}
       >
         <div
-          className="absolute inset-0 overflow-hidden bg-background"
-          style={{ filter: 'url(#apple-touch-pill-lens)' }}
+          className={cn('absolute inset-0 overflow-hidden', backdropClassName)}
+          style={{ filter: `url(#${filterId})` }}
         >
           <motion.div
             className="origin-top-left"
@@ -332,7 +339,7 @@ export default function LiquidGlassTouchLens({
               height: Math.max(1, cardHeight),
               x: innerOffsetX,
               y: innerOffsetY,
-              scale: MAGNIFICATION,
+              scale: magnification,
             }}
           >
             {children}
