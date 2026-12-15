@@ -4,10 +4,10 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  animate,
   motion,
   AnimatePresence,
   useSpring,
-  useVelocity,
   useTransform,
   useMotionValue,
   useMotionTemplate,
@@ -55,23 +55,48 @@ export default function Navigation({
     height: number;
   } | null>(null);
 
-  const pillLeft = useSpring(0, { stiffness: 350, damping: 26, mass: 0.72 });
-  const pillWidth = useSpring(0, { stiffness: 370, damping: 28, mass: 0.68 });
-  const pillTop = useSpring(0, { stiffness: 400, damping: 30 });
-  const pillHeight = useSpring(0, { stiffness: 400, damping: 30 });
-  const hoverScale = useSpring(1, { stiffness: 420, damping: 24 });
+  const leftEdge = useMotionValue(0);
+  const rightEdge = useMotionValue(0);
+  const targetWidthMV = useMotionValue(0);
+  const pillTop = useSpring(0, { stiffness: 420, damping: 32 });
+  const pillHeight = useSpring(0, { stiffness: 420, damping: 32 });
+  const magX = useSpring(0, { stiffness: 320, damping: 23, mass: 0.5 });
+  const magY = useSpring(0, { stiffness: 320, damping: 23, mass: 0.5 });
+  const hoverBoost = useSpring(1, { stiffness: 380, damping: 24 });
+  const pressSquishX = useSpring(1, { stiffness: 520, damping: 26 });
+  const pressSquishY = useSpring(1, { stiffness: 520, damping: 26 });
 
-  const leftVelocity = useVelocity(pillLeft);
-  const stretchX = useTransform(leftVelocity, [-1600, 0, 1600], [1.14, 1, 1.14]);
-  const squashY = useTransform(leftVelocity, [-1600, 0, 1600], [0.90, 1, 0.90]);
-  const scaleX = useTransform([stretchX, hoverScale], ([sx, hs]) => Number(sx) * Number(hs));
-  const scaleY = useTransform([squashY, hoverScale], ([sy, hs]) => Number(sy) * Number(hs));
+  const pillWidth = useTransform([leftEdge, rightEdge], ([l, r]) =>
+    Math.max(24, Number(r) - Number(l))
+  );
+  const stretchRatio = useTransform([pillWidth, targetWidthMV], ([w, tw]) => {
+    const base = Math.max(24, Number(tw));
+    return Math.min(1.45, Math.max(0.85, Number(w) / base));
+  });
+  const volumeScaleY = useTransform(stretchRatio, (r) =>
+    r > 1.01 ? Math.max(0.89, 1 / Math.pow(r, 0.34)) : 1
+  );
+  const scaleX = useTransform([hoverBoost, pressSquishX], ([hb, px]) => Number(hb) * Number(px));
+  const scaleY = useTransform(
+    [volumeScaleY, hoverBoost, pressSquishY],
+    ([vy, hb, py]) => Number(vy) * (1 + (Number(hb) - 1) * 0.65) * Number(py)
+  );
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const localX = useTransform([mouseX, pillLeft], ([mx, pl]) => Number(mx) - Number(pl));
-  const localY = useTransform([mouseY, pillTop], ([my, pt]) => Number(my) - Number(pt));
-  const glareBg = useMotionTemplate`radial-gradient(64px circle at ${localX}px ${localY}px, rgba(255,255,255,0.85) 0%, rgba(6,182,212,0.22) 45%, rgba(255,255,255,0) 78%)`;
+  const localX = useTransform([mouseX, leftEdge], ([mx, l]) => Number(mx) - Number(l));
+  const localY = useTransform([mouseY, pillTop], ([my, t]) => Number(my) - Number(t));
+  const rimAngle = useTransform(
+    [mouseX, mouseY, leftEdge, rightEdge, pillTop, pillHeight],
+    ([mx, my, l, r, t, h]) => {
+      const cx = (Number(l) + Number(r)) * 0.5;
+      const cy = Number(t) + Number(h) * 0.5;
+      return Math.round((Math.atan2(Number(my) - cy, Number(mx) - cx) * 180) / Math.PI + 90);
+    }
+  );
+  const rimBg = useMotionTemplate`conic-gradient(from ${rimAngle}deg at 50% 50%, rgba(255,255,255,1) 0deg, rgba(56,189,248,0.62) 36deg, rgba(255,255,255,0.14) 92deg, rgba(255,255,255,0.86) 178deg, rgba(129,140,248,0.38) 216deg, rgba(255,255,255,0.14) 272deg, rgba(255,255,255,1) 360deg)`;
+  const glareBg = useMotionTemplate`radial-gradient(58px circle at ${localX}px ${localY}px, rgba(255,255,255,0.72) 0%, rgba(56,189,248,0.16) 46%, rgba(255,255,255,0) 78%)`;
+  const trackCausticBg = useMotionTemplate`radial-gradient(110px 42px at ${mouseX}px ${mouseY}px, rgba(56,189,248,0.20) 0%, rgba(99,102,241,0.09) 48%, rgba(255,255,255,0) 82%)`;
   const resolvedLocale = i18n.enabled ? locale : i18n.defaultLocale;
 
   const effectiveItems = useMemo(() => {
@@ -182,23 +207,44 @@ export default function Navigation({
 
   useEffect(() => {
     if (!indicatorStyle) return;
+    const nextLeft = indicatorStyle.left;
+    const nextRight = indicatorStyle.left + indicatorStyle.width;
+    targetWidthMV.set(indicatorStyle.width);
+
     if (!hasInitializedPill.current) {
       hasInitializedPill.current = true;
-      pillLeft.jump(indicatorStyle.left);
-      pillWidth.jump(indicatorStyle.width);
+      leftEdge.jump(nextLeft);
+      rightEdge.jump(nextRight);
       pillTop.jump(indicatorStyle.top);
       pillHeight.jump(indicatorStyle.height);
-    } else {
-      pillLeft.set(indicatorStyle.left);
-      pillWidth.set(indicatorStyle.width);
-      pillTop.set(indicatorStyle.top);
-      pillHeight.set(indicatorStyle.height);
+      return;
     }
-  }, [indicatorStyle, pillLeft, pillWidth, pillTop, pillHeight]);
+
+    const dx = nextLeft - leftEdge.get();
+    const leadSpring = { type: 'spring' as const, stiffness: 490, damping: 32, mass: 0.52 };
+    const trailSpring = { type: 'spring' as const, stiffness: 265, damping: 25, mass: 0.82 };
+
+    const ctrlL =
+      dx > 1
+        ? animate(leftEdge, nextLeft, trailSpring)
+        : animate(leftEdge, nextLeft, leadSpring);
+    const ctrlR =
+      dx < -1
+        ? animate(rightEdge, nextRight, trailSpring)
+        : animate(rightEdge, nextRight, leadSpring);
+
+    pillTop.set(indicatorStyle.top);
+    pillHeight.set(indicatorStyle.height);
+
+    return () => {
+      ctrlL.stop();
+      ctrlR.stop();
+    };
+  }, [indicatorStyle, leftEdge, rightEdge, targetWidthMV, pillTop, pillHeight]);
 
   useEffect(() => {
-    hoverScale.set(hoveredHref ? 1.04 : 1);
-  }, [hoveredHref, hoverScale]);
+    hoverBoost.set(hoveredHref ? 1.032 : 1);
+  }, [hoveredHref, hoverBoost]);
 
   useEffect(() => {
     window.addEventListener('resize', measureIndicator);
@@ -209,14 +255,59 @@ export default function Navigation({
     const container = navContainerRef.current;
     if (!container) return;
     const rect = container.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    mouseX.set(mx);
+    mouseY.set(my);
+    const centerX = (leftEdge.get() + rightEdge.get()) * 0.5;
+    const centerY = pillTop.get() + pillHeight.get() * 0.5;
+    magX.set(Math.max(-3.2, Math.min(3.2, (mx - centerX) * 0.11)));
+    magY.set(Math.max(-1.4, Math.min(1.4, (my - centerY) * 0.14)));
+  };
+
+  const handleNavMouseLeave = () => {
+    setHoveredHref(null);
+    magX.set(0);
+    magY.set(0);
+    pressSquishX.set(1);
+    pressSquishY.set(1);
   };
 
   return (
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+          >
+            <defs>
+              <filter
+                id="apple-liquid-refraction"
+                x="-10%"
+                y="-10%"
+                width="120%"
+                height="120%"
+                colorInterpolationFilters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.014 0.032"
+                  numOctaves="2"
+                  seed="11"
+                  result="noise"
+                />
+                <feGaussianBlur in="noise" stdDeviation="2.4" result="smooth" />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="smooth"
+                  scale="5.5"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>
           <motion.div
             initial={{ y: -100 }}
             animate={{ y: 0 }}
@@ -224,8 +315,8 @@ export default function Navigation({
             className={cn(
               'relative overflow-hidden transition-all duration-300 ease-out',
               scrolled
-                ? 'bg-background/88 backdrop-blur-xl border-b border-[#1e3a5f]/12 dark:border-sky-400/18 shadow-md'
-                : 'bg-gradient-to-b from-[#ecf4fc]/95 via-[#f5f9fd]/88 to-[#f8fafc]/80 dark:from-[#0e1d34]/95 dark:via-[#0b1526]/88 dark:to-[#0b1526]/80 backdrop-blur-md border-b border-[#1e3a5f]/10 dark:border-sky-400/15'
+                ? 'bg-background/84 backdrop-blur-xl border-b border-[#1e3a5f]/12 dark:border-sky-400/18 shadow-sm'
+                : 'bg-[#f8fafc]/78 dark:bg-[#0b1526]/78 backdrop-blur-md border-b border-[#1e3a5f]/[0.08] dark:border-sky-400/12'
             )}
           >
             <HeaderPowerContourWatermark />
@@ -248,33 +339,57 @@ export default function Navigation({
                   <div className="ml-10 flex items-center space-x-3">
                     <div
                       ref={navContainerRef}
-                      className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5"
+                      className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5 overflow-visible"
                       onMouseMove={handleNavMouseMove}
-                      onMouseLeave={() => setHoveredHref(null)}
+                      onMouseLeave={handleNavMouseLeave}
+                      onPointerDown={() => {
+                        pressSquishX.set(1.045);
+                        pressSquishY.set(0.93);
+                      }}
+                      onPointerUp={() => {
+                        pressSquishX.set(1);
+                        pressSquishY.set(1);
+                      }}
                     >
+                      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full z-0">
+                        <motion.span
+                          className={cn(
+                            'absolute inset-0 transition-opacity duration-300',
+                            hoveredHref ? 'opacity-100' : 'opacity-0'
+                          )}
+                          style={{ background: trackCausticBg }}
+                        />
+                      </div>
                       {indicatorStyle && (
                         <motion.div
                           aria-hidden="true"
-                          className="apple-liquid-glass-pill absolute pointer-events-none overflow-hidden z-0"
+                          className={cn(
+                            'apple-liquid-glass-pill absolute pointer-events-none overflow-hidden z-[2]',
+                            hoveredHref && 'is-hovered'
+                          )}
                           style={{
-                            left: pillLeft,
+                            left: leftEdge,
                             width: pillWidth,
                             top: pillTop,
                             height: pillHeight,
+                            x: magX,
+                            y: magY,
                             scaleX,
                             scaleY,
                           }}
                         >
+                          <span className="apple-liquid-glass-lens absolute inset-0 rounded-full" />
                           <motion.span
                             className={cn(
                               'absolute inset-0 rounded-full transition-opacity duration-200',
-                              hoveredHref ? 'opacity-100' : 'opacity-45'
+                              hoveredHref ? 'opacity-100' : 'opacity-35'
                             )}
                             style={{ background: glareBg }}
                           />
-                          {(!hoveredHref || hoveredHref === activeHref) && (
-                            <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#06b6d4]/85 dark:bg-cyan-400/90 shadow-[0_0_6px_rgba(6,182,212,0.55)]" />
-                          )}
+                          <motion.span
+                            className="apple-liquid-glass-rim"
+                            style={{ background: rimBg }}
+                          />
                         </motion.div>
                       )}
                       {effectiveItems.map((item) => {
@@ -296,10 +411,21 @@ export default function Navigation({
                                 : 'text-neutral-600 dark:text-slate-300/85'
                             )}
                           >
-                            {item.title}
                             {isActive && hoveredHref && hoveredHref !== activeHref && (
-                              <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#06b6d4] dark:bg-cyan-400" />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-full bg-[#1e3a5f]/[0.055] dark:bg-sky-300/[0.08] ring-1 ring-inset ring-[#1e3a5f]/[0.07] dark:ring-white/10 transition-opacity duration-200"
+                              />
                             )}
+                            <span className="relative z-10 inline-grid items-center">
+                              <span className="col-start-1 row-start-1">{item.title}</span>
+                              <span
+                                aria-hidden="true"
+                                className="col-start-1 row-start-1 font-semibold invisible select-none"
+                              >
+                                {item.title}
+                              </span>
+                            </span>
                           </Link>
                         );
                       })}
