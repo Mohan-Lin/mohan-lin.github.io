@@ -464,12 +464,107 @@ pre { overflow-wrap: anywhere; }
     0 8px 20px -4px rgba(34, 211, 238, 0.24);
 }
 
+/* Apple Liquid Glass Dual-Layer Page Parallax Sheet */
+.apple-page-glass-carrier {
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.02);
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.02);
+}
+
+.apple-page-glass-carrier.is-from-right {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.80) 0%,
+    rgba(248, 250, 252, 0.92) 18%,
+    rgba(248, 250, 252, 0.97) 100%
+  );
+  box-shadow:
+    -28px 0 56px -12px rgba(15, 35, 65, 0.14),
+    -6px 0 18px -4px rgba(6, 182, 212, 0.11),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 3px 0 14px rgba(6, 182, 212, 0.12);
+}
+
+.apple-page-glass-carrier.is-from-left {
+  background: linear-gradient(
+    270deg,
+    rgba(248, 250, 252, 0.80) 0%,
+    rgba(248, 250, 252, 0.92) 18%,
+    rgba(248, 250, 252, 0.97) 100%
+  );
+  box-shadow:
+    28px 0 56px -12px rgba(15, 35, 65, 0.14),
+    6px 0 18px -4px rgba(6, 182, 212, 0.11),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset -3px 0 14px rgba(6, 182, 212, 0.12);
+}
+
+.dark .apple-page-glass-carrier {
+  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+}
+
+.dark .apple-page-glass-carrier.is-from-right {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 21, 38, 0.78) 0%,
+    rgba(11, 21, 38, 0.91) 18%,
+    rgba(11, 21, 38, 0.96) 100%
+  );
+  box-shadow:
+    -32px 0 64px -12px rgba(0, 0, 0, 0.64),
+    -6px 0 20px -4px rgba(34, 211, 238, 0.18),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.38),
+    inset 3px 0 16px rgba(56, 189, 248, 0.20);
+}
+
+.dark .apple-page-glass-carrier.is-from-left {
+  background: linear-gradient(
+    270deg,
+    rgba(11, 21, 38, 0.78) 0%,
+    rgba(11, 21, 38, 0.91) 18%,
+    rgba(11, 21, 38, 0.96) 100%
+  );
+  box-shadow:
+    32px 0 64px -12px rgba(0, 0, 0, 0.64),
+    6px 0 20px -4px rgba(34, 211, 238, 0.18),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.38),
+    inset -3px 0 16px rgba(56, 189, 248, 0.20);
+}
+
+.apple-page-glass-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(38vw, 440px);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.56) 44%,
+    rgba(6, 182, 212, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.dark .apple-page-glass-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.10) 44%,
+    rgba(56, 189, 248, 0.14) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .apple-liquid-glass-pill { transform: none !important; }
+  .apple-page-glass-carrier, .apple-page-glass-sheen { display: none !important; }
 }
 @media print {
   nav, footer, .cv-print-button { display: none !important; }
+  .apple-page-glass-carrier, .apple-page-glass-sheen { display: none !important; }
   main { padding-top: 0 !important; }
   body { background: white !important; color: black !important; }
   main * { color: #111 !important; text-shadow: none !important; }

@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -20,11 +19,7 @@ export default function News({ items, title }: NewsProps) {
     const sortedItems = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
     return (
-        <motion.section
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <section>
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="space-y-3.5">
                 {sortedItems.map((item, index) => (
@@ -47,6 +42,6 @@ export default function News({ items, title }: NewsProps) {
                     </div>
                 ))}
             </div>
-        </motion.section>
+        </section>
     );
 }

@@ -18,6 +18,7 @@ function getRouteIndex(pathname: string): number {
 
 export const APPLE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const SILK_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const LIQUID_PARALLAX_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 interface TransitionCustom {
   direction: number;
@@ -31,10 +32,7 @@ const stageVariants: Variants = {
       ? { opacity: 0 }
       : {
           opacity: 0,
-          x: custom.direction * 42,
-          y: 12,
-          scale: 0.988,
-          filter: 'blur(6px)',
+          x: (custom.direction || 1) * 260,
         },
   animate: (custom: TransitionCustom) =>
     custom.reduced
@@ -45,17 +43,11 @@ const stageVariants: Variants = {
       : {
           opacity: 1,
           x: 0,
-          y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
           transition: {
-            duration: 0.54,
-            ease: SILK_EASE,
-            opacity: { duration: 0.42, ease: APPLE_EASE },
-            filter: { duration: 0.46, ease: SILK_EASE },
+            x: { duration: 0.58, ease: LIQUID_PARALLAX_EASE },
+            opacity: { duration: 0.20, ease: APPLE_EASE },
           },
           transitionEnd: {
-            filter: 'none',
             transform: 'none',
           },
         },
@@ -71,18 +63,66 @@ const stageVariants: Variants = {
         }
       : {
           opacity: 0,
-          x: -custom.direction * 36,
-          y: -6,
-          scale: 0.986,
-          filter: 'blur(6px)',
+          x: -(custom.direction || 1) * 78,
+          filter: 'blur(7px)',
           marginTop: -custom.exitScrollY,
           transition: {
-            duration: 0.44,
-            ease: SILK_EASE,
-            opacity: { duration: 0.34, ease: APPLE_EASE },
+            x: { duration: 0.56, ease: LIQUID_PARALLAX_EASE },
+            filter: { duration: 0.48, ease: LIQUID_PARALLAX_EASE },
+            opacity: { duration: 0.54, ease: [0.4, 0, 0.6, 1] },
             marginTop: { duration: 0 },
           },
         },
+};
+
+const glassCarrierVariants: Variants = {
+  initial: (custom: TransitionCustom) =>
+    custom.reduced
+      ? { opacity: 0, display: 'none' }
+      : { opacity: 1, display: 'block' },
+  animate: (custom: TransitionCustom) =>
+    custom.reduced
+      ? {
+          opacity: 0,
+          transitionEnd: { display: 'none' },
+        }
+      : {
+          opacity: [1, 0.92, 0],
+          transition: {
+            duration: 0.58,
+            times: [0, 0.62, 1],
+            ease: LIQUID_PARALLAX_EASE,
+          },
+          transitionEnd: { display: 'none' },
+        },
+  exit: {
+    opacity: 0,
+    display: 'none',
+    transition: { duration: 0 },
+  },
+};
+
+const glassSheenVariants: Variants = {
+  initial: (custom: TransitionCustom) => ({
+    opacity: 0,
+    left: (custom.direction || 1) >= 0 ? '58%' : '10%',
+  }),
+  animate: (custom: TransitionCustom) =>
+    custom.reduced
+      ? { opacity: 0 }
+      : {
+          opacity: [0, 0.9, 0],
+          left: (custom.direction || 1) >= 0 ? '14%' : '54%',
+          transition: {
+            duration: 0.56,
+            times: [0, 0.38, 1],
+            ease: LIQUID_PARALLAX_EASE,
+          },
+        },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0 },
+  },
 };
 
 function FrozenRouter({ children }: { children: React.ReactNode }) {
@@ -116,7 +156,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
     pathname: normalizedPathname,
     prevIndex: currentIndex,
     currentIndex,
-    direction: 0,
+    direction: 1,
     exitScrollY: 0,
   });
 
@@ -124,7 +164,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
     const exitScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
     const direction =
       currentIndex === navState.currentIndex
-        ? 0
+        ? 1
         : currentIndex > navState.currentIndex
           ? 1
           : -1;
@@ -158,9 +198,25 @@ export default function PageTransition({ children }: { children: React.ReactNode
           initial="initial"
           animate="animate"
           exit="exit"
-          className="w-full origin-top [&[data-motion-pop-id]]:pointer-events-none"
+          className="relative z-20 w-full min-h-[calc(100vh-4rem)] lg:min-h-[calc(100vh-5rem)] [&[data-motion-pop-id]]:z-10 [&[data-motion-pop-id]]:pointer-events-none"
         >
-          <FrozenRouter>{children}</FrozenRouter>
+          <motion.div
+            aria-hidden="true"
+            custom={custom}
+            variants={glassCarrierVariants}
+            className={`apple-page-glass-carrier pointer-events-none absolute inset-0 ${
+              (custom.direction || 1) >= 0 ? 'is-from-right' : 'is-from-left'
+            }`}
+          >
+            <motion.div
+              custom={custom}
+              variants={glassSheenVariants}
+              className="apple-page-glass-sheen"
+            />
+          </motion.div>
+          <div className="relative z-10 w-full">
+            <FrozenRouter>{children}</FrozenRouter>
+          </div>
         </motion.div>
       </AnimatePresence>
     </div>

@@ -32,12 +32,7 @@ const markdownComponents = {
 export default function CardPage({ config, embedded = false }: { config: CardPageConfig; embedded?: boolean }) {
     return (
         <div>
-            <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className={embedded ? "mb-4" : "mb-8"}
-            >
+            <div className={embedded ? "mb-4" : "mb-8"}>
                 <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
                 {config.description && (
                     <div className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl leading-relaxed`}>
@@ -46,16 +41,14 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                         </ReactMarkdown>
                     </div>
                 )}
-            </motion.div>
+            </div>
 
             <div className={`grid ${embedded ? "gap-4" : "gap-6"}`}>
                 {config.items.map((item, index) => (
                     <motion.div
                         key={index}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
                         whileHover={{ y: -2 }}
-                        transition={{ duration: 0.46, delay: 0.08 + Math.min(index * 0.06, 0.28), ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                         className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-shadow duration-200`}
                     >
                         <div className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-2">

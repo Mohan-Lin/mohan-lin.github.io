@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Publication, PublicationType } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
 import FormattedBibTeXText from './FormattedBibTeXText';
@@ -29,28 +28,17 @@ export default function PublicationsList({ config, publications, embedded = fals
 
     return (
         <div className="publications-page" lang="en">
-            <motion.h1
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}
-            >
+            <h1 className={`${embedded ? 'text-2xl' : 'text-4xl'} font-serif font-bold text-primary mb-10`}>
                 {config.title}
-            </motion.h1>
+            </h1>
 
             <div className="space-y-12">
-                {visibleSections.map((section, visibleIdx) => {
+                {visibleSections.map((section) => {
                     // The bibliography supplies the date order within each category.
                     const { entries } = section;
 
                     return (
-                        <motion.section
-                            key={section.id}
-                            aria-labelledby={section.id}
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.46, delay: 0.08 + visibleIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                        >
+                        <section key={section.id} aria-labelledby={section.id}>
                             <h2 id={section.id} className="text-2xl font-serif font-bold text-primary nature-section-heading mb-6 scroll-mt-28">
                                 {section.title}
                             </h2>
@@ -96,7 +84,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     );
                                 })}
                             </ol>
-                        </motion.section>
+                        </section>
                     );
                 })}
             </div>

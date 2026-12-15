@@ -223,7 +223,7 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16 lg:pt-20 overflow-x-clip">
+            <main className="min-h-screen pt-16 lg:pt-20 overflow-clip">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer

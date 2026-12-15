@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -14,11 +13,7 @@ export default function About({ content, title }: AboutProps) {
     const resolvedTitle = title || messages.home.about;
 
     return (
-        <motion.section
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.46, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <section>
             <h2 className="text-[1.65rem] font-serif font-bold text-primary mb-4 nature-section-heading">{resolvedTitle}</h2>
             <div className="font-academic text-[16px] leading-[1.8] text-[#22344a] dark:text-slate-200">
                 <ReactMarkdown
@@ -50,6 +45,6 @@ export default function About({ content, title }: AboutProps) {
                     {content}
                 </ReactMarkdown>
             </div>
-        </motion.section>
+        </section>
     );
 }
