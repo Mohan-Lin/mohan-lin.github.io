@@ -315,16 +315,6 @@ pre { overflow-wrap: anywhere; }
   overflow-wrap: break-word;
 }
 
-/* Hide horizontal scrollbar on compact mobile tab strip */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 /* Apple Liquid Glass Navigation System (v2: Optical Crystal + Meniscus Refraction) */
 .apple-liquid-glass-track {
   border-radius: 9999px;

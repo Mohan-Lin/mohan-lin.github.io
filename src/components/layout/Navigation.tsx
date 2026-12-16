@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   motion,
+  AnimatePresence,
   useSpring,
   useTransform,
   useMotionValue,
@@ -12,12 +13,15 @@ import {
   useVelocity,
   useReducedMotion,
 } from 'framer-motion';
+import { Disclosure } from '@headlessui/react';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import LanguageToggle from '@/components/ui/LanguageToggle';
 import { HeaderPowerContourWatermark } from '@/components/ui/PowerGridWatermarks';
 import type { SiteConfig } from '@/lib/config';
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import { useMessages } from '@/lib/i18n/useMessages';
 import type { I18nRuntimeConfig } from '@/types/i18n';
 
 interface NavigationProps {
@@ -49,9 +53,6 @@ export default function Navigation({
     if (pendingHref !== null) {
       setPendingHref(null);
     }
-    if (hoveredHref !== null) {
-      setHoveredHref(null);
-    }
   }
 
   useEffect(() => {
@@ -59,9 +60,8 @@ export default function Navigation({
     const timer = window.setTimeout(() => setPendingHref(null), 1200);
     return () => window.clearTimeout(timer);
   }, [pendingHref]);
-
+  const messages = useMessages();
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const scrollWrapperRef = useRef<HTMLDivElement>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const hasInitializedPill = useRef(false);
   const [indicatorStyle, setIndicatorStyle] = useState<{
@@ -238,24 +238,6 @@ export default function Navigation({
   }, [measureIndicator]);
 
   useEffect(() => {
-    const wrapper = scrollWrapperRef.current;
-    const container = navContainerRef.current;
-    if (!wrapper || !container || !effectiveActiveHref) return;
-    if (wrapper.scrollWidth <= wrapper.clientWidth + 1) return;
-
-    const el = container.querySelector<HTMLElement>(
-      `[data-nav-href="${CSS.escape(effectiveActiveHref)}"]`
-    );
-    if (!el) return;
-
-    const targetLeft = el.offsetLeft - wrapper.clientWidth * 0.5 + el.offsetWidth * 0.5;
-    wrapper.scrollTo({
-      left: Math.max(0, Math.min(wrapper.scrollWidth - wrapper.clientWidth, targetLeft)),
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
-  }, [effectiveActiveHref, prefersReducedMotion, effectiveItems]);
-
-  useEffect(() => {
     if (!indicatorStyle) return;
     const targetCenterX = indicatorStyle.left + indicatorStyle.width * 0.5;
 
@@ -278,8 +260,7 @@ export default function Navigation({
     hoverBoost.set(!prefersReducedMotion && hoveredHref ? 1.026 : 1);
   }, [hoveredHref, hoverBoost, prefersReducedMotion]);
 
-  const handleNavPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
+  const handleNavMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const container = navContainerRef.current;
     if (!container) return;
     const rect = container.getBoundingClientRect();
@@ -299,8 +280,7 @@ export default function Navigation({
     rimAngle.set(currentDeg + delta);
   };
 
-  const handleNavPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
+  const handleNavMouseLeave = () => {
     setHoveredHref(null);
     magX.set(0);
     magY.set(0);
@@ -312,193 +292,249 @@ export default function Navigation({
   };
 
   return (
-    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="relative"
-      >
-        <div
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none absolute inset-0 overflow-hidden transition-all duration-300 ease-out z-0',
-            scrolled
-              ? 'bg-background/84 backdrop-blur-xl border-b border-[#1e3a5f]/12 dark:border-sky-400/18 shadow-sm'
-              : 'bg-[#f8fafc]/78 dark:bg-[#0b1526]/78 backdrop-blur-md border-b border-[#1e3a5f]/[0.08] dark:border-sky-400/12'
-          )}
-        >
-          <HeaderPowerContourWatermark />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between pt-2 pb-2 lg:py-0 lg:h-20 gap-y-1.5">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="order-1 flex-shrink-0 pl-1 sm:pl-0"
+    <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
+      {({ open }) => (
+        <>
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative"
+          >
+            <div
+              aria-hidden="true"
+              className={cn(
+                'pointer-events-none absolute inset-0 overflow-hidden transition-all duration-300 ease-out z-0',
+                scrolled
+                  ? 'bg-background/84 backdrop-blur-xl border-b border-[#1e3a5f]/12 dark:border-sky-400/18 shadow-sm'
+                  : 'bg-[#f8fafc]/78 dark:bg-[#0b1526]/78 backdrop-blur-md border-b border-[#1e3a5f]/[0.08] dark:border-sky-400/12'
+              )}
             >
-              <Link
-                href="/"
-                prefetch={true}
-                scroll={enableOnePageMode ? true : false}
-                onClick={() => {
-                  if (enableOnePageMode) {
-                    setActiveHash('');
-                  } else if (pathname !== '/') {
-                    setPendingHref('/');
-                  }
-                }}
-                className="text-lg sm:text-xl lg:text-2xl font-serif font-bold tracking-[-0.02em] text-[#0f233c] dark:text-primary hover:text-accent transition-colors duration-200"
-              >
-                {effectiveSiteTitle}
-              </Link>
-            </motion.div>
-
-            <div className="order-2 lg:order-3 flex items-center space-x-2 pr-0.5 sm:pr-0">
-              <LanguageToggle i18n={i18n} />
-              <ThemeToggle />
+              <HeaderPowerContourWatermark />
             </div>
-
-            <div className="order-3 w-full lg:order-2 lg:w-auto lg:ml-auto lg:mr-3 flex justify-center">
-              <div
-                ref={scrollWrapperRef}
-                className="max-w-full overflow-x-auto lg:overflow-visible no-scrollbar px-1 py-1 -my-1"
-              >
-                <div
-                  ref={navContainerRef}
-                  className="apple-liquid-glass-track relative inline-flex items-center p-1 space-x-0.5 overflow-visible whitespace-nowrap select-none"
-                  onPointerMove={handleNavPointerMove}
-                  onPointerLeave={handleNavPointerLeave}
-                  onPointerDown={() => {
-                    if (!prefersReducedMotion) {
-                      pressSquishX.set(1.04);
-                      pressSquishY.set(0.945);
-                    }
-                  }}
-                  onPointerUp={() => {
-                    pressSquishX.set(1);
-                    pressSquishY.set(1);
-                  }}
-                  onPointerCancel={() => {
-                    pressSquishX.set(1);
-                    pressSquishY.set(1);
-                  }}
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-16 lg:h-20">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex-shrink-0"
                 >
-                  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full z-0">
-                    <motion.span
-                      className={cn(
-                        'absolute inset-0 transition-opacity duration-300',
-                        hoveredHref ? 'opacity-100' : 'opacity-0'
-                      )}
-                      style={{ background: trackSheenBg }}
-                    />
-                  </div>
-                  {indicatorStyle && (
-                    <>
-                      <motion.div
-                        aria-hidden="true"
-                        className={cn(
-                          'apple-liquid-glass-pill-shadow pointer-events-none absolute z-[1]',
-                          hoveredHref && 'is-hovered'
-                        )}
-                        style={{
-                          left: pillLeft,
-                          width: pillWidth,
-                          top: pillTop,
-                          height: pillHeight,
-                          x: shadowOffsetX,
-                          y: shadowOffsetY,
-                          scaleX,
-                          scaleY,
-                        }}
-                      />
-                      <motion.div
-                        aria-hidden="true"
-                        className={cn(
-                          'apple-liquid-glass-pill absolute pointer-events-none overflow-hidden z-[2]',
-                          hoveredHref && 'is-hovered'
-                        )}
-                        style={{
-                          left: pillLeft,
-                          width: pillWidth,
-                          top: pillTop,
-                          height: pillHeight,
-                          x: magX,
-                          y: magY,
-                          scaleX,
-                          scaleY,
-                        }}
-                      >
-                        <span className="apple-liquid-glass-pill-meniscus pointer-events-none absolute inset-0 rounded-full" />
+                  <Link
+                    href="/"
+                    className="text-xl lg:text-2xl font-serif font-bold tracking-[-0.02em] text-[#0f233c] dark:text-primary hover:text-accent transition-colors duration-200"
+                  >
+                    {effectiveSiteTitle}
+                  </Link>
+                </motion.div>
+
+                <div className="hidden lg:block">
+                  <div className="ml-10 flex items-center space-x-3">
+                    <div
+                      ref={navContainerRef}
+                      className="apple-liquid-glass-track relative flex items-center p-1 space-x-0.5 overflow-visible select-none"
+                      onMouseMove={handleNavMouseMove}
+                      onMouseLeave={handleNavMouseLeave}
+                      onPointerDown={() => {
+                        if (!prefersReducedMotion) {
+                          pressSquishX.set(1.04);
+                          pressSquishY.set(0.945);
+                        }
+                      }}
+                      onPointerUp={() => {
+                        pressSquishX.set(1);
+                        pressSquishY.set(1);
+                      }}
+                      onPointerCancel={() => {
+                        pressSquishX.set(1);
+                        pressSquishY.set(1);
+                      }}
+                    >
+                      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full z-0">
                         <motion.span
                           className={cn(
-                            'pointer-events-none absolute inset-0 rounded-full transition-opacity duration-200',
-                            hoveredHref ? 'opacity-100' : 'opacity-30'
+                            'absolute inset-0 transition-opacity duration-300',
+                            hoveredHref ? 'opacity-100' : 'opacity-0'
                           )}
-                          style={{ background: glareBg }}
+                          style={{ background: trackSheenBg }}
                         />
-                        <motion.span
-                          className="apple-liquid-glass-rim"
-                          style={{ background: rimBg }}
-                        />
-                      </motion.div>
-                    </>
-                  )}
-                  {effectiveItems.map((item) => {
-                    const isActive = isDesktopItemActive(item);
-                    const href = getDesktopItemHref(item);
-                    const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
-
-                    return (
-                      <Link
-                        key={item.target}
-                        href={href}
-                        data-nav-href={href}
-                        prefetch={true}
-                        scroll={enableOnePageMode ? true : false}
-                        onClick={() => {
-                          if (enableOnePageMode) {
-                            setActiveHash(`#${item.target}`);
-                          } else if (href !== pathname) {
-                            setPendingHref(href);
-                          }
-                        }}
-                        onPointerEnter={(e) => {
-                          if (e.pointerType === 'mouse') {
-                            setHoveredHref(href);
-                          }
-                        }}
-                        className={cn(
-                          'relative z-10 px-2 py-1 text-xs sm:px-3 sm:py-1.5 sm:text-[13px] lg:px-3.5 lg:py-1.5 lg:text-sm font-medium rounded-full transition-colors duration-200 select-none',
-                          isVisuallyActive || hoveredHref === href
-                            ? 'text-[#0f233c] dark:text-white font-semibold'
-                            : 'text-neutral-600 dark:text-slate-300/85'
-                        )}
-                      >
-                        {isVisuallyActive && hoveredHref && hoveredHref !== effectiveActiveHref && (
-                          <span
+                      </div>
+                      {indicatorStyle && (
+                        <>
+                          <motion.div
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 rounded-full bg-white/55 dark:bg-white/[0.07] ring-1 ring-inset ring-[#1e3a5f]/[0.07] dark:ring-white/10 transition-opacity duration-200"
+                            className={cn(
+                              'apple-liquid-glass-pill-shadow pointer-events-none absolute z-[1]',
+                              hoveredHref && 'is-hovered'
+                            )}
+                            style={{
+                              left: pillLeft,
+                              width: pillWidth,
+                              top: pillTop,
+                              height: pillHeight,
+                              x: shadowOffsetX,
+                              y: shadowOffsetY,
+                              scaleX,
+                              scaleY,
+                            }}
                           />
-                        )}
-                        <span className="relative z-10 inline-grid items-center">
-                          <span className="col-start-1 row-start-1">{item.title}</span>
-                          <span
+                          <motion.div
                             aria-hidden="true"
-                            className="col-start-1 row-start-1 font-semibold invisible select-none"
+                            className={cn(
+                              'apple-liquid-glass-pill absolute pointer-events-none overflow-hidden z-[2]',
+                              hoveredHref && 'is-hovered'
+                            )}
+                            style={{
+                              left: pillLeft,
+                              width: pillWidth,
+                              top: pillTop,
+                              height: pillHeight,
+                              x: magX,
+                              y: magY,
+                              scaleX,
+                              scaleY,
+                            }}
                           >
-                            {item.title}
-                          </span>
-                        </span>
-                      </Link>
-                    );
-                  })}
+                            <span className="apple-liquid-glass-pill-meniscus pointer-events-none absolute inset-0 rounded-full" />
+                            <motion.span
+                              className={cn(
+                                'pointer-events-none absolute inset-0 rounded-full transition-opacity duration-200',
+                                hoveredHref ? 'opacity-100' : 'opacity-30'
+                              )}
+                              style={{ background: glareBg }}
+                            />
+                            <motion.span
+                              className="apple-liquid-glass-rim"
+                              style={{ background: rimBg }}
+                            />
+                          </motion.div>
+                        </>
+                      )}
+                      {effectiveItems.map((item) => {
+                        const isActive = isDesktopItemActive(item);
+                        const href = getDesktopItemHref(item);
+                        const isVisuallyActive = pendingHref ? href === pendingHref : isActive;
+
+                        return (
+                          <Link
+                            key={item.target}
+                            href={href}
+                            data-nav-href={href}
+                            prefetch={true}
+                            scroll={enableOnePageMode ? true : false}
+                            onClick={() => {
+                              if (enableOnePageMode) {
+                                setActiveHash(`#${item.target}`);
+                              } else if (href !== pathname) {
+                                setPendingHref(href);
+                              }
+                            }}
+                            onMouseEnter={() => setHoveredHref(href)}
+                            className={cn(
+                              'relative z-10 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 select-none',
+                              isVisuallyActive || hoveredHref === href
+                                ? 'text-[#0f233c] dark:text-white font-semibold'
+                                : 'text-neutral-600 dark:text-slate-300/85'
+                            )}
+                          >
+                            {isVisuallyActive && hoveredHref && hoveredHref !== effectiveActiveHref && (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 rounded-full bg-white/55 dark:bg-white/[0.07] ring-1 ring-inset ring-[#1e3a5f]/[0.07] dark:ring-white/10 transition-opacity duration-200"
+                              />
+                            )}
+                            <span className="relative z-10 inline-grid items-center">
+                              <span className="col-start-1 row-start-1">{item.title}</span>
+                              <span
+                                aria-hidden="true"
+                                className="col-start-1 row-start-1 font-semibold invisible select-none"
+                              >
+                                {item.title}
+                              </span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                    <LanguageToggle i18n={i18n} />
+                    <ThemeToggle />
+                  </div>
+                </div>
+
+                <div className="lg:hidden flex items-center space-x-2">
+                  <LanguageToggle i18n={i18n} />
+                  <ThemeToggle />
+                  <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
+                    <span className="sr-only">{messages.navigation.openMainMenu}</span>
+                    <motion.div
+                      animate={{ rotate: open ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {open ? (
+                        <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
+                      ) : (
+                        <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
+                      )}
+                    </motion.div>
+                  </Disclosure.Button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </motion.div>
-    </nav>
+          </motion.div>
+
+          <AnimatePresence>
+            {open && (
+              <Disclosure.Panel static>
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
+                >
+                  <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    {effectiveItems.map((item, index) => {
+                      const isActive = enableOnePageMode
+                        ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
+                        : (item.href === '/'
+                          ? pathname === '/'
+                          : pathname.startsWith(item.href));
+
+                      const href = enableOnePageMode
+                        ? (item.href === '/' ? '/' : `/#${item.target}`)
+                        : item.href;
+
+                      return (
+                        <motion.div
+                          key={item.target}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.1 }}
+                        >
+                          <Disclosure.Button
+                            as={Link}
+                            href={href}
+                            prefetch={true}
+                            scroll={enableOnePageMode ? true : false}
+                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                            className={cn(
+                              'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
+                              isActive
+                                ? 'text-primary bg-accent/10 border-l-4 border-accent'
+                                : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
+                            )}
+                          >
+                            {item.title}
+                          </Disclosure.Button>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </Disclosure.Panel>
+            )}
+          </AnimatePresence>
+        </>
+      )}
+    </Disclosure>
   );
 }

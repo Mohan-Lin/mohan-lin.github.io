@@ -235,7 +235,7 @@ function TransitionStage({
       }
       className={
         isPresent
-          ? 'relative z-20 w-full min-h-[calc(100dvh-5.5rem)] lg:min-h-[calc(100dvh-5rem)] bg-background will-change-transform'
+          ? 'relative z-20 w-full min-h-[calc(100dvh-4rem)] lg:min-h-[calc(100dvh-5rem)] bg-background will-change-transform'
           : 'pointer-events-none z-10 bg-background will-change-transform'
       }
     >
