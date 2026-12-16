@@ -114,7 +114,7 @@ export default function Profile({ author, social, features, researchInterests }:
     ];
 
     return (
-        <div className="sticky top-8">
+        <div className="lg:sticky lg:top-24">
             {/* Profile Image */}
             <ProfilePhotoGlassFrame src={author.avatar} alt={author.name} />
 

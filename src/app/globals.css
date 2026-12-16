@@ -315,6 +315,16 @@ pre { overflow-wrap: anywhere; }
   overflow-wrap: break-word;
 }
 
+/* Hide horizontal scrollbar on compact mobile tab strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Apple Liquid Glass Navigation System (v2: Optical Crystal + Meniscus Refraction) */
 .apple-liquid-glass-track {
   border-radius: 9999px;
@@ -685,203 +695,251 @@ pre { overflow-wrap: anywhere; }
   opacity: 1;
 }
 
-/* Apple Liquid Glass Page Parallax Sheet — Studio Light, Cast Shadow & Meniscus Refraction */
-.apple-page-glass-sheet {
-  overflow: hidden;
-  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.03);
-  backdrop-filter: blur(16px) saturate(185%) brightness(1.03);
-}
-
-.apple-page-glass-sheet.is-from-right {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(244, 248, 253, 0.46) 14%,
-    rgba(248, 250, 252, 0.60) 52%,
-    rgba(248, 250, 252, 0.72) 100%
-  );
-  box-shadow:
-    0 0 0 1px rgba(15, 35, 65, 0.11),
-    inset 0 2px 1.5px rgba(255, 255, 255, 1),
-    inset 2.5px 0 2px rgba(255, 255, 255, 1),
-    inset 7px 0 18px rgba(255, 255, 255, 0.78),
-    inset 0 -2.5px 5px rgba(15, 35, 65, 0.08),
-    inset -2px 0 4px rgba(15, 35, 65, 0.06),
-    -44px 0 82px -10px rgba(15, 35, 65, 0.24),
-    -14px 0 30px -4px rgba(15, 35, 65, 0.14),
-    0 24px 56px -18px rgba(15, 35, 65, 0.14);
-}
-
-.apple-page-glass-sheet.is-from-left {
-  background: linear-gradient(
-    270deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(244, 248, 253, 0.46) 14%,
-    rgba(248, 250, 252, 0.60) 52%,
-    rgba(248, 250, 252, 0.72) 100%
-  );
-  box-shadow:
-    0 0 0 1px rgba(15, 35, 65, 0.11),
-    inset 0 2px 1.5px rgba(255, 255, 255, 1),
-    inset -2.5px 0 2px rgba(255, 255, 255, 1),
-    inset -7px 0 18px rgba(255, 255, 255, 0.78),
-    inset 0 -2.5px 5px rgba(15, 35, 65, 0.08),
-    inset 2px 0 4px rgba(15, 35, 65, 0.06),
-    44px 0 82px -10px rgba(15, 35, 65, 0.24),
-    14px 0 30px -4px rgba(15, 35, 65, 0.14),
-    0 24px 56px -18px rgba(15, 35, 65, 0.14);
-}
-
-.dark .apple-page-glass-sheet {
-  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
-  backdrop-filter: blur(18px) saturate(190%) brightness(1.08);
-}
-
-.dark .apple-page-glass-sheet.is-from-right {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(16, 32, 56, 0.48) 14%,
-    rgba(11, 21, 38, 0.58) 52%,
-    rgba(11, 21, 38, 0.70) 100%
-  );
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.24),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
-    inset 2.5px 0 2px rgba(255, 255, 255, 0.64),
-    inset 8px 0 20px rgba(255, 255, 255, 0.14),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.50),
-    -48px 0 90px -10px rgba(0, 0, 0, 0.75),
-    -16px 0 34px -4px rgba(0, 0, 0, 0.55),
-    0 24px 60px -16px rgba(0, 0, 0, 0.60);
-}
-
-.dark .apple-page-glass-sheet.is-from-left {
-  background: linear-gradient(
-    270deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(16, 32, 56, 0.48) 14%,
-    rgba(11, 21, 38, 0.58) 52%,
-    rgba(11, 21, 38, 0.70) 100%
-  );
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.24),
-    inset 0 2px 1.5px rgba(255, 255, 255, 0.58),
-    inset -2.5px 0 2px rgba(255, 255, 255, 0.64),
-    inset -8px 0 20px rgba(255, 255, 255, 0.14),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.50),
-    48px 0 90px -10px rgba(0, 0, 0, 0.75),
-    16px 0 34px -4px rgba(0, 0, 0, 0.55),
-    0 24px 60px -16px rgba(0, 0, 0, 0.60);
-}
-
-/* Leading Curved Meniscus Optical Displacement Zone */
-.apple-page-liquid-meniscus {
+/* Apple Foldable Horizontal Liquid Glass Page Transition ("开盖合盖" Optics) */
+.apple-duo-leading-bevel {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: min(22vw, 180px);
+  height: 100dvh;
+  width: 52px;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
-  backdrop-filter: blur(6px) saturate(190%) brightness(1.06);
+  z-index: 35;
+  -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(10px) saturate(185%) brightness(1.06);
+  will-change: opacity;
 }
 
-@supports (backdrop-filter: url(#apple-page-meniscus-refraction)) {
-  .apple-page-liquid-meniscus {
-    -webkit-backdrop-filter: url(#apple-page-meniscus-refraction) saturate(185%) brightness(1.05);
-    backdrop-filter: url(#apple-page-meniscus-refraction) saturate(185%) brightness(1.05);
-  }
-}
-
-.apple-page-liquid-meniscus.is-left {
-  left: 0;
+.apple-duo-leading-bevel.is-from-right {
+  left: -34px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(251, 191, 36, 0.05) 3%,
-    rgba(56, 189, 248, 0.08) 7%,
-    rgba(15, 35, 65, 0.055) 16%,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(15, 35, 65, 0.08) 38%,
+    rgba(255, 255, 255, 0.62) 60%,
+    rgba(255, 255, 255, 0.96) 65.5%,
+    rgba(255, 255, 255, 0.42) 72%,
     rgba(255, 255, 255, 0) 100%
   );
+  box-shadow:
+    -28px 0 56px -14px rgba(15, 35, 65, 0.24),
+    -10px 0 22px -6px rgba(15, 35, 65, 0.14);
 }
 
-.apple-page-liquid-meniscus.is-right {
-  right: 0;
+.apple-duo-leading-bevel.is-from-left {
+  right: -34px;
   background: linear-gradient(
     270deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(251, 191, 36, 0.05) 3%,
-    rgba(56, 189, 248, 0.08) 7%,
-    rgba(15, 35, 65, 0.055) 16%,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(15, 35, 65, 0.08) 38%,
+    rgba(255, 255, 255, 0.62) 60%,
+    rgba(255, 255, 255, 0.96) 65.5%,
+    rgba(255, 255, 255, 0.42) 72%,
     rgba(255, 255, 255, 0) 100%
   );
+  box-shadow:
+    28px 0 56px -14px rgba(15, 35, 65, 0.24),
+    10px 0 22px -6px rgba(15, 35, 65, 0.14);
 }
 
-.dark .apple-page-liquid-meniscus.is-left {
+.dark .apple-duo-leading-bevel {
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.10);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.10);
+}
+
+.dark .apple-duo-leading-bevel.is-from-right {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(251, 191, 36, 0.06) 3%,
-    rgba(56, 189, 248, 0.14) 8%,
-    rgba(0, 0, 0, 0.22) 18%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.34) 36%,
+    rgba(255, 255, 255, 0.24) 60%,
+    rgba(255, 255, 255, 0.62) 65.5%,
+    rgba(255, 255, 255, 0.18) 72%,
     rgba(255, 255, 255, 0) 100%
   );
+  box-shadow:
+    -32px 0 64px -12px rgba(0, 0, 0, 0.78),
+    -12px 0 26px -4px rgba(0, 0, 0, 0.56);
 }
 
-.dark .apple-page-liquid-meniscus.is-right {
+.dark .apple-duo-leading-bevel.is-from-left {
   background: linear-gradient(
     270deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(251, 191, 36, 0.06) 3%,
-    rgba(56, 189, 248, 0.14) 8%,
-    rgba(0, 0, 0, 0.22) 18%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.34) 36%,
+    rgba(255, 255, 255, 0.24) 60%,
+    rgba(255, 255, 255, 0.62) 65.5%,
+    rgba(255, 255, 255, 0.18) 72%,
     rgba(255, 255, 255, 0) 100%
   );
+  box-shadow:
+    32px 0 64px -12px rgba(0, 0, 0, 0.78),
+    12px 0 26px -4px rgba(0, 0, 0, 0.56);
 }
 
-/* Studio Specular & Fresnel Shadow Caustic Ribbon */
-.apple-page-glass-caustic {
+.apple-duo-upper-sheen {
   position: absolute;
-  top: -8%;
-  bottom: -8%;
+  top: -10%;
+  bottom: -10%;
   left: 0;
-  width: min(46vw, 520px);
+  width: 74%;
   pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.apple-duo-upper-sheen.is-from-right {
   background: linear-gradient(
-    106deg,
+    105deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(15, 35, 65, 0.045) 26%,
-    rgba(255, 255, 255, 0.88) 43%,
-    rgba(255, 255, 255, 0.96) 49%,
-    rgba(56, 189, 248, 0.09) 55%,
-    rgba(15, 35, 65, 0.055) 64%,
-    rgba(255, 255, 255, 0.42) 74%,
-    rgba(255, 255, 255, 0) 92%
+    rgba(15, 35, 65, 0.032) 22%,
+    rgba(255, 255, 255, 0.56) 42%,
+    rgba(255, 255, 255, 0.88) 49%,
+    rgba(255, 255, 255, 0.44) 56%,
+    rgba(15, 35, 65, 0.028) 68%,
+    rgba(255, 255, 255, 0) 90%
   );
 }
 
-.dark .apple-page-glass-caustic {
+.apple-duo-upper-sheen.is-from-left {
   background: linear-gradient(
-    106deg,
+    75deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(0, 0, 0, 0.26) 26%,
-    rgba(255, 255, 255, 0.22) 44%,
-    rgba(255, 255, 255, 0.30) 49%,
-    rgba(56, 189, 248, 0.14) 55%,
-    rgba(0, 0, 0, 0.22) 64%,
-    rgba(255, 255, 255, 0.10) 74%,
-    rgba(255, 255, 255, 0) 92%
+    rgba(15, 35, 65, 0.032) 22%,
+    rgba(255, 255, 255, 0.56) 42%,
+    rgba(255, 255, 255, 0.88) 49%,
+    rgba(255, 255, 255, 0.44) 56%,
+    rgba(15, 35, 65, 0.028) 68%,
+    rgba(255, 255, 255, 0) 90%
+  );
+}
+
+.dark .apple-duo-upper-sheen.is-from-right {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 0, 0, 0.16) 22%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.24) 49%,
+    rgba(255, 255, 255, 0.11) 56%,
+    rgba(0, 0, 0, 0.14) 68%,
+    rgba(255, 255, 255, 0) 90%
+  );
+}
+
+.dark .apple-duo-upper-sheen.is-from-left {
+  background: linear-gradient(
+    75deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(0, 0, 0, 0.16) 22%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.24) 49%,
+    rgba(255, 255, 255, 0.11) 56%,
+    rgba(0, 0, 0, 0.14) 68%,
+    rgba(255, 255, 255, 0) 90%
+  );
+}
+
+.apple-duo-lower-occlusion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  will-change: opacity;
+}
+
+.apple-duo-lower-occlusion.is-closing-left {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 35, 65, 0.08) 0%,
+    rgba(15, 35, 65, 0.14) 55%,
+    rgba(15, 35, 65, 0.26) 100%
+  );
+}
+
+.apple-duo-lower-occlusion.is-closing-right {
+  background: linear-gradient(
+    270deg,
+    rgba(15, 35, 65, 0.08) 0%,
+    rgba(15, 35, 65, 0.14) 55%,
+    rgba(15, 35, 65, 0.26) 100%
+  );
+}
+
+.dark .apple-duo-lower-occlusion.is-closing-left {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.36) 55%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+.dark .apple-duo-lower-occlusion.is-closing-right {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.36) 55%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+.apple-duo-lower-reflection {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 70%;
+  pointer-events: none;
+  z-index: 29;
+  will-change: transform, opacity;
+}
+
+.apple-duo-lower-reflection.is-closing-left {
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.40) 52%,
+    rgba(255, 255, 255, 0) 85%
+  );
+}
+
+.apple-duo-lower-reflection.is-closing-right {
+  background: linear-gradient(
+    78deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.40) 52%,
+    rgba(255, 255, 255, 0) 85%
+  );
+}
+
+.dark .apple-duo-lower-reflection.is-closing-left {
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(255, 255, 255, 0) 85%
+  );
+}
+
+.dark .apple-duo-lower-reflection.is-closing-right {
+  background: linear-gradient(
+    78deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(255, 255, 255, 0) 85%
   );
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .apple-liquid-glass-pill, .apple-liquid-glass-pill-shadow, .apple-liquid-glass-card, .apple-liquid-glass-portrait-frame, .apple-touch-glass-lens { transform: none !important; }
-  .apple-page-glass-sheet, .apple-page-liquid-meniscus, .apple-page-glass-caustic { display: none !important; }
+  .apple-duo-leading-bevel, .apple-duo-upper-sheen, .apple-duo-lower-occlusion, .apple-duo-lower-reflection { display: none !important; }
 }
 @media print {
   nav, footer, .cv-print-button { display: none !important; }
-  .apple-page-glass-sheet, .apple-page-liquid-meniscus, .apple-page-glass-caustic { display: none !important; }
+  .apple-duo-leading-bevel, .apple-duo-upper-sheen, .apple-duo-lower-occlusion, .apple-duo-lower-reflection { display: none !important; }
   main { padding-top: 0 !important; }
   body { background: white !important; color: black !important; }
   main * { color: #111 !important; text-shadow: none !important; }

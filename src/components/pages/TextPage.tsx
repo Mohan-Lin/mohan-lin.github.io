@@ -43,7 +43,7 @@ export default function TextPage({ config, content, embedded = false }: TextPage
                                             )}
                                         </p>
                                     </div>
-                                    <div className="text-right text-sm text-neutral-600 dark:text-neutral-500">
+                                    <div className="text-left sm:text-right text-sm text-neutral-600 dark:text-neutral-500">
                                         <p className="font-medium tabular-nums">{entry.dates}</p>
                                         <p>{entry.location}</p>
                                     </div>
