@@ -1,6 +1,5 @@
 type = "card"
 title = "Projects"
-description = "My research connects uncertainty quantification, probabilistic transient stability assessment, and the optimization of renewable-integrated power systems. The projects below cover distribution networks, microgrids, shared energy storage, and regional energy systems."
 
 [[items]]
 title = "Power Balance Optimization of New Power Systems"
